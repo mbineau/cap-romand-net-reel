@@ -1,0 +1,4067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cap Romand &amp; Zurich — Net Réel &amp; Reste à Vivre</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --ge-accent: #be123c;
+      --ge-bg: #fff1f2;
+      --ge-border: #fecdd3;
+
+      --vd-accent: #047857;
+      --vd-bg: #ecfdf5;
+      --vd-border: #a7f3d0;
+
+      --zh-accent: #1d4ed8;
+      --zh-bg: #eff6ff;
+      --zh-border: #bfdbfe;
+
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --input-bg: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #263246;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --ge-accent: #fb7185;
+      --ge-bg: rgba(190, 18, 60, 0.16);
+      --ge-border: rgba(251, 113, 133, 0.35);
+
+      --vd-accent: #34d399;
+      --vd-bg: rgba(4, 120, 87, 0.16);
+      --vd-border: rgba(52, 211, 153, 0.35);
+
+      --zh-accent: #60a5fa;
+      --zh-bg: rgba(29, 78, 216, 0.16);
+      --zh-border: rgba(96, 165, 250, 0.35);
+
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --blue: #60a5fa;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --input-bg: #0f172a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] .tc-banner,
+    [data-theme="dark"] .delta-tip,
+    [data-theme="dark"] .commute-pill,
+    [data-theme="dark"] .bench-insight {
+      color: #dbeafe;
+    }
+
+    [data-theme="dark"] .tc-subline {
+      color: #93c5fd;
+    }
+
+    [data-theme="dark"] .scenario-btn.simple-btn,
+    [data-theme="dark"] .housing-chip.maison {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.32);
+      color: #a7f3d0;
+    }
+
+    [data-theme="dark"] .scenario-btn.tech-btn {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(96, 165, 250, 0.32);
+      color: #bfdbfe;
+    }
+
+    [data-theme="dark"] .housing-chip.appt,
+    [data-theme="dark"] .city-preset-box,
+    [data-theme="dark"] .hero-kpi,
+    [data-theme="dark"] .status-strip,
+    [data-theme="dark"] .bd-total-row td {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    [data-theme="dark"] .canton-card.ge .canton-name { color: #fda4af; }
+    [data-theme="dark"] .canton-card.vd .canton-name { color: #6ee7b7; }
+    [data-theme="dark"] .canton-card.zh .canton-name { color: #93c5fd; }
+
+    [data-theme="dark"] .alert-box.ok { color: #6ee7b7; }
+    [data-theme="dark"] .neg-val { color: #fca5a5; }
+    [data-theme="dark"] .delta-banner.win-vd { background: linear-gradient(90deg, rgba(4, 120, 87, 0.22) 0%, var(--surface) 70%); }
+    [data-theme="dark"] .delta-banner.win-ge { background: linear-gradient(90deg, rgba(190, 18, 60, 0.22) 0%, var(--surface) 70%); }
+    [data-theme="dark"] .delta-banner.win-zh { background: linear-gradient(90deg, rgba(29, 78, 216, 0.22) 0%, var(--surface) 70%); }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #047857 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill-indicative {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .pill-saved {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--vd-accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-emerald {
+      background: var(--vd-accent);
+      border-color: var(--vd-accent);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: #065f46;
+      border-color: #065f46;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-xs {
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    /* Quick Scenarios Strip */
+    .scenarios-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .scenario-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scenario-row + .scenario-row {
+      padding-top: 9px;
+      border-top: 1px solid var(--surface-subtle);
+    }
+
+    .scenarios-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      min-width: 145px;
+    }
+
+    .scenarios-label.simple {
+      color: var(--vd-accent);
+    }
+
+    .scenarios-label.tech {
+      color: var(--zh-accent);
+    }
+
+    .scenario-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn:hover {
+      border-color: #64748b;
+      background: #e2e8f0;
+    }
+
+    .scenario-btn.simple-btn {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #065f46;
+    }
+
+    .scenario-btn.simple-btn:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    .scenario-btn.tech-btn {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .scenario-btn.tech-btn:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .scenario-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+
+    .scenario-btn.simple-btn.active {
+      background: var(--vd-accent);
+      border-color: var(--vd-accent);
+      color: #ffffff;
+    }
+
+    .scenario-btn.tech-btn.active {
+      background: var(--zh-accent);
+      border-color: var(--zh-accent);
+      color: #ffffff;
+    }
+
+    .scenario-sub {
+      font-weight: 400;
+      opacity: 0.84;
+      font-size: 0.73rem;
+    }
+
+    /* Quick-Click Chips inside Cards */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+      font-weight: 650;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .housing-group-label {
+      font-size: 0.69rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 4px 0 3px;
+    }
+
+    .housing-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 650;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .housing-chip.appt {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .housing-chip.appt:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    .housing-chip.maison {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #065f46;
+    }
+
+    .housing-chip.maison:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    .housing-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .housing-chip.maison.active {
+      background: var(--vd-accent);
+      border-color: var(--vd-accent);
+      color: #ffffff;
+    }
+
+    .loyer-preview {
+      margin-top: 5px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .city-preset-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .city-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 650;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .city-chip:hover {
+      background: #e2e8f0;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .city-chip.active {
+      background: var(--zh-accent);
+      border-color: var(--zh-accent);
+      color: #ffffff;
+    }
+
+    /* Inputs Row (3 Columns on Desktop) */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .inputs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .section-step {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .field-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .tc-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: #1e3a8a;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .tc-banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tc-banner-row strong {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .tc-subline {
+      font-size: 0.74rem;
+      color: #3b82f6;
+      color: #1e40af;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .input-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--input-bg);
+      padding: 3px 8px;
+      transition: border-color 0.15s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--vd-accent);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+    }
+
+    .input-box input[type="number"] {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      width: 84px;
+      -moz-appearance: textfield;
+    }
+
+    .input-box input[type="number"].narrow {
+      width: 62px;
+    }
+
+    .input-box input[type="number"]::-webkit-outer-spin-button,
+    .input-box input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-unit {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 5px;
+      user-select: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+
+    .compact-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .compact-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Partner 2 Box & Add Partner CTA */
+    .add-partner-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 13px;
+      text-align: center;
+    }
+
+    .add-partner-cta p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .add-partner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .p2-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      margin-bottom: 13px;
+    }
+
+    .p2-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .p2-panel-title {
+      font-size: 0.82rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .p2-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--vd-accent);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .children-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .child-pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .child-pill-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .child-pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-card input {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--vd-accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Results Area */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .delta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .delta-banner.win-vd {
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 70%);
+      border-color: var(--vd-border);
+    }
+
+    .delta-banner.win-ge {
+      background: linear-gradient(90deg, #fff1f2 0%, #ffffff 70%);
+      border-color: var(--ge-border);
+    }
+
+    .delta-banner.win-zh {
+      background: linear-gradient(90deg, #eff6ff 0%, #ffffff 70%);
+      border-color: var(--zh-border);
+    }
+
+    .delta-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .delta-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .delta-title {
+      font-size: 1.04rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .delta-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .delta-tip {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #1e3a8a;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .delta-figures {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delta-amount {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .delta-amount.vd { color: var(--vd-accent); }
+    .delta-amount.ge { color: var(--ge-accent); }
+    .delta-amount.zh { color: var(--zh-accent); }
+
+    .delta-eur {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Side-by-side 3 Cantons Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .compare-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .canton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canton-card.ge { border-top: 4px solid var(--ge-accent); }
+    .canton-card.vd { border-top: 4px solid var(--vd-accent); }
+    .canton-card.zh { border-top: 4px solid var(--zh-accent); }
+
+    .canton-header {
+      padding: 13px 15px 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .canton-card.ge .canton-header { background: var(--ge-bg); }
+    .canton-card.vd .canton-header { background: var(--vd-bg); }
+    .canton-card.zh .canton-header { background: var(--zh-bg); }
+
+    .canton-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .canton-card.ge .canton-name { color: #881337; }
+    .canton-card.vd .canton-name { color: #064e3b; }
+    .canton-card.zh .canton-name { color: #1e3a8a; }
+
+    .canton-sub {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .winner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .winner-badge.vd { background: var(--vd-accent); color: #fff; }
+    .winner-badge.ge { background: var(--ge-accent); color: #fff; }
+    .winner-badge.zh { background: var(--zh-accent); color: #fff; }
+    .winner-badge.tie {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Hero Reste à vivre */
+    .hero-kpi {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-values {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-chf {
+      font-size: 1.65rem;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .hero-chf.negative {
+      color: var(--red);
+    }
+
+    .hero-eur {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Threshold 40% & Commute */
+    .status-strip {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fcfcfd;
+    }
+
+    .alert-box {
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-box.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+
+    .alert-box.warn {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .alert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.ok { background: var(--emerald); }
+    .progress-fill.warn { background: #dc2626; }
+
+    .commute-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: #1e3a8a;
+      font-size: 0.77rem;
+    }
+
+    .commute-time {
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    /* Breakdown Table */
+    .breakdown {
+      padding: 10px 15px 14px;
+    }
+
+    .bd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .bd-table tr {
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .bd-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .bd-table td {
+      padding: 6px 0;
+      vertical-align: top;
+    }
+
+    .bd-table td.val {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 8px;
+    }
+
+    .bd-group-head td {
+      padding-top: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bd-sub td {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding: 3px 0 3px 10px;
+    }
+
+    .bd-total-row td {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      font-weight: 750;
+      color: var(--text);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      background: #f8fafc;
+    }
+
+    .bd-final-row td {
+      padding-top: 9px;
+      padding-bottom: 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-top: 2px solid var(--text);
+    }
+
+    .neg-val { color: #b91c1c; }
+    .pos-val { color: var(--vd-accent); }
+
+    .muted-tag {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Euro Top Tech Benchmark Table */
+    .benchmark-card {
+      padding: 16px;
+    }
+
+    .bench-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bench-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .bench-insight {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: #1e3a8a;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 640px;
+    }
+
+    .bench-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .bench-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .bench-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bench-role {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bench-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .bench-tc {
+      font-weight: 800;
+      color: var(--zh-accent);
+      white-space: nowrap;
+    }
+
+    /* Export & Disclaimer Footer */
+    .export-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .export-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .disclaimer-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .disclaimer-box strong {
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Live KPI Bar */
+    .sticky-kpi-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 8px 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-theme="dark"] .sticky-kpi-bar {
+      background: rgba(17, 24, 39, 0.9);
+    }
+
+    .sticky-kpi-hubs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      flex: 1;
+    }
+
+    .sticky-hub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .sticky-hub-pill.winner {
+      border-color: var(--vd-accent);
+      background: var(--emerald-soft);
+      font-weight: 700;
+    }
+
+    .sticky-hub-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .sticky-kpi-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Pin Reference A Comparison Banner */
+    .pin-compare-banner {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--zh-border);
+      border-left: 4px solid var(--zh-accent);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .pin-compare-banner.visible {
+      display: block;
+    }
+
+    .pin-compare-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pin-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .pin-delta-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    /* Stacked Gross Breakdown Bar inside Canton Cards */
+    .stacked-bar-wrap {
+      padding: 9px 15px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .stacked-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      gap: 1px;
+    }
+
+    .stacked-seg { height: 100%; transition: width 0.25s ease; }
+    .seg-tax { background: #ef4444; }
+    .seg-housing { background: #f59e0b; }
+    .seg-living { background: #3b82f6; }
+    .seg-3a { background: #8b5cf6; }
+    .seg-free { background: #10b981; }
+
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 9px;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Savings & 5-Year Wealth Projection Card */
+    .wealth-card {
+      padding: 16px;
+    }
+
+    .wealth-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .wealth-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .wealth-col {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wealth-col.win {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .wealth-big {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .wealth-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+
+    /* 7-City Visual Comparison Bars */
+    .city-bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .city-bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 84px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 520px) {
+      .city-bar-row {
+        grid-template-columns: 90px 1fr 72px;
+        gap: 6px;
+        font-size: 0.73rem;
+      }
+    }
+
+    .city-bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .saving-pill {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--vd-accent);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .segmented.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Print-only summary header */
+    .print-only-summary {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 11px;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .no-print,
+      .inputs-grid,
+      .scenarios-bar,
+      .export-card,
+      .topbar-actions,
+      .toast,
+      .bench-action-col,
+      .delta-tip {
+        display: none !important;
+      }
+      .print-only-summary {
+        display: block;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 9px 12px;
+        margin-bottom: 10px;
+        background: #f8fafc;
+      }
+      .print-only-summary h2 {
+        margin: 0 0 5px;
+        font-size: 12px;
+      }
+      .print-params-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px 10px;
+        font-size: 10.5px;
+      }
+      .compare-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px;
+      }
+      .canton-card, .delta-banner, .disclaimer-box, .benchmark-card {
+        box-shadow: none;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .canton-header, .alert-box, .commute-pill, .winner-badge, .delta-banner, .bench-insight {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Cap Romand &amp; Zurich — Net Réel &amp; Reste à Vivre</h1>
+          <p class="brand-sub">Simulation express 1 ou 2 partenaires · Genève vs Vaud (Nyon) vs Zurich · repères classiques &amp; Euro Top Tech</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="pill pill-indicative" title="Les taux, barèmes et repères Euro Top Tech sont fournis à titre indicatif">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Estimations indicatives
+        </span>
+        <button type="button" class="btn btn-sm" id="btnThemeToggle" title="Basculer thème clair/sombre">🌙 Sombre</button>
+        <button type="button" class="btn btn-sm" id="btnPinSnapshot" title="Épingler cette simulation pour comparer A vs B">📌 Épingler réf. A</button>
+        <button type="button" class="btn btn-sm" id="btnShareUrl" title="Copier un lien contenant tous vos paramètres">🔗 Partager</button>
+        <span class="pill pill-saved" id="saveStatus">Sauvegardé</span>
+        <button type="button" class="btn btn-sm" id="btnReset">Réinitialiser</button>
+      </div>
+    </header>
+
+    <!-- Sticky Live KPI Bar -->
+    <div class="sticky-kpi-bar no-print" id="stickyKpiBar" aria-label="Résumé temps réel"></div>
+
+    <!-- Quick Scenarios & Simple Profiles -->
+    <section class="scenarios-bar" aria-label="Profils simples et simulations rapides">
+      <div class="scenario-row">
+        <span class="scenarios-label simple">Profils simples (1 clic)</span>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="solo_classic">
+          <span>Solo classique</span>
+          <span class="scenario-sub">130k · Célib.</span>
+        </button>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="couple_1rev">
+          <span>Couple 1 revenu</span>
+          <span class="scenario-sub">175k + 0 · 1 enf.</span>
+        </button>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="couple_2classic">
+          <span>Couple 2 salaires classiques</span>
+          <span class="scenario-sub">140k + 95k · 1 enf.</span>
+        </button>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="fam_tech_classic">
+          <span>Famille Tech + Classique</span>
+          <span class="scenario-sub">195k + 90k · 2 enf.</span>
+        </button>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="ett_senior_solo">
+          <span>Solo Big Tech L5</span>
+          <span class="scenario-sub">310k TC · Célib.</span>
+        </button>
+        <button type="button" class="scenario-btn simple-btn" data-scenario="couple_power_tech">
+          <span>Couple Power Tech</span>
+          <span class="scenario-sub">410k TC + 120k · 2 enf.</span>
+        </button>
+      </div>
+
+      <div class="scenario-row">
+        <span class="scenarios-label tech">Offres &amp; Euro Top Tech</span>
+        <button type="button" class="scenario-btn" data-scenario="150k">
+          <span>Offre 150k CHF</span>
+          <span class="scenario-sub">12m · Célib.</span>
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="175k">
+          <span>Offre 175k CHF</span>
+          <span class="scenario-sub">13m · Marié · 1 enf.</span>
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="195k">
+          <span>Lead 195k CHF</span>
+          <span class="scenario-sub">13m · Marié · 2 enf.</span>
+        </button>
+        <button type="button" class="scenario-btn tech-btn" data-scenario="ett_mid">
+          <span>Top Tech Mid L4 · 215k</span>
+          <span class="scenario-sub">150k + 65k RSU</span>
+        </button>
+        <button type="button" class="scenario-btn tech-btn" data-scenario="ett_senior">
+          <span>Big Tech Senior L5 · 310k</span>
+          <span class="scenario-sub">195k + 115k RSU</span>
+        </button>
+        <button type="button" class="scenario-btn tech-btn" data-scenario="ett_staff">
+          <span>Staff / AI Lab L6 · 410k</span>
+          <span class="scenario-sub">235k + 175k RSU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Print-only parameters summary -->
+    <section class="print-only-summary" id="printSummary"></section>
+
+    <!-- Inputs Row (3 Columns on Desktop) -->
+    <section class="inputs-grid" aria-label="Paramètres de simulation">
+      <!-- Block 1: Partenaire 1 -->
+      <div class="card">
+        <h2 class="section-title">
+          <span>1. Partenaire 1 (Votre package)</span>
+          <span class="section-step">Revenus P1</span>
+        </h2>
+
+        <div class="tc-banner">
+          <div class="tc-banner-row">
+            <span>Total brut Foyer (P1 + P2)</span>
+            <strong class="num" id="totalFoyerDisplay">175 000 CHF</strong>
+          </div>
+          <div class="tc-subline">
+            <span id="p1SummaryLine">P1 : 175 000 CHF</span>
+            <span id="p2SummaryLine">P2 : Aucun</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" for="brutInput">Salaire brut annuel (Base P1)</label>
+            <div class="input-box">
+              <input type="number" id="brutInput" min="40000" max="600000" step="1000" value="175000">
+              <span class="input-unit">CHF</span>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Paliers rapides salaire P1">
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="95000">95k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="120000">120k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="140000">140k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="150000">150k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="175000">175k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="195000">195k</button>
+            <button type="button" class="chip-btn" data-target="brutAnnuel" data-val="235000">235k</button>
+          </div>
+          <input type="range" id="brutRange" min="80000" max="300000" step="1000" value="175000" aria-label="Curseur salaire brut P1">
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" for="rsuInput">Bonus + RSU / Equity annuel P1</label>
+            <div class="input-box">
+              <input type="number" id="rsuInput" min="0" max="500000" step="1000" value="0">
+              <span class="input-unit">CHF</span>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Paliers rapides bonus et RSU P1">
+            <button type="button" class="chip-btn" data-target="bonusRsu" data-val="0">0</button>
+            <button type="button" class="chip-btn" data-target="bonusRsu" data-val="25000">+25k</button>
+            <button type="button" class="chip-btn" data-target="bonusRsu" data-val="65000">+65k</button>
+            <button type="button" class="chip-btn" data-target="bonusRsu" data-val="115000">+115k</button>
+            <button type="button" class="chip-btn" data-target="bonusRsu" data-val="175000">+175k</button>
+          </div>
+          <input type="range" id="rsuRange" min="0" max="250000" step="2500" value="0" aria-label="Curseur bonus et RSU P1">
+          <p class="field-hint">Imposé comme revenu au vesting en Suisse (AVS/AC prélevées, hors LPP).</p>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">Versement du salaire de base</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Nombre de mois de salaire">
+            <button type="button" class="seg-btn" data-field="nbMois" data-value="12">12 mois</button>
+            <button type="button" class="seg-btn active" data-field="nbMois" data-value="13">13 mois</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">Tranche d'âge LPP (2e pilier)</span>
+          </div>
+          <div class="segmented cols-4" role="group" aria-label="Tranche d'âge LPP">
+            <button type="button" class="seg-btn" data-field="ageBracket" data-value="25-34">25–34</button>
+            <button type="button" class="seg-btn active" data-field="ageBracket" data-value="35-44">35–44</button>
+            <button type="button" class="seg-btn" data-field="ageBracket" data-value="45-54">45–54</button>
+            <button type="button" class="seg-btn" data-field="ageBracket" data-value="55+">55+</button>
+          </div>
+          <p class="field-hint">Taux LPP indicatif sur salaire coordonné (augmente avec l'âge en Suisse).</p>
+        </div>
+      </div>
+
+      <!-- Block 2: Foyer, Partenaire 2 & Statut -->
+      <div class="card">
+        <h2 class="section-title">
+          <span>2. Foyer &amp; Partenaire 2</span>
+          <span class="section-step">Couple / Fiscalité</span>
+        </h2>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">Situation du foyer</span>
+          </div>
+          <div class="segmented cols-3" role="group" aria-label="Situation du foyer">
+            <button type="button" class="seg-btn" data-field="situation" data-value="celibataire">Célibataire</button>
+            <button type="button" class="seg-btn" data-field="situation" data-value="concubinage">Concubinage</button>
+            <button type="button" class="seg-btn active" data-field="situation" data-value="marie">Marié(e)</button>
+          </div>
+          <p class="field-hint" id="situationHint">Déclaration fiscale commune (splitting / quotient familial).</p>
+        </div>
+
+        <!-- CTA when Célibataire -->
+        <div class="add-partner-cta" id="addPartnerCta" style="display:none;">
+          <p>Simuler à deux ? Ajoutez un(e) partenaire (avec salaire classique ou sans revenu) :</p>
+          <div class="add-partner-actions">
+            <button type="button" class="btn btn-sm btn-emerald" id="btnAddPartnerClassic">+ Ajouter 2e partenaire (85k)</button>
+            <button type="button" class="btn btn-sm" id="btnAddPartnerZero">+ Couple 1 revenu (0 CHF)</button>
+          </div>
+        </div>
+
+        <!-- Partner 2 Panel when Marié or Concubinage -->
+        <div class="p2-panel" id="p2Panel">
+          <div class="p2-panel-head">
+            <span class="p2-panel-title">Partenaire 2 (Conjoint·e)</span>
+            <span class="p2-badge" id="p2ModeBadge">Décl. commune</span>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <div class="field-header">
+              <label class="field-label" for="p2BrutInput">Salaire brut P2</label>
+              <div class="input-box">
+                <input type="number" id="p2BrutInput" min="0" max="500000" step="1000" value="0">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="Paliers rapides salaire P2">
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="0">Sans revenu (0)</button>
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="55000">50 % (55k)</button>
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="85000">Classique (85k)</button>
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="120000">Cadre (120k)</button>
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="160000">Tech (160k)</button>
+              <button type="button" class="chip-btn" data-target="p2BrutAnnuel" data-val="215000">Big Tech (215k)</button>
+            </div>
+            <input type="range" id="p2BrutRange" min="0" max="250000" step="2500" value="0" aria-label="Curseur salaire brut P2">
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <div class="field-header" style="margin-bottom:4px;">
+              <label class="field-label" for="p2RsuInput">Bonus / RSU P2</label>
+              <div class="input-box">
+                <input type="number" id="p2RsuInput" class="narrow" min="0" max="300000" step="1000" value="0">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" style="margin-bottom:0;" aria-label="Paliers rapides bonus RSU P2">
+              <button type="button" class="chip-btn" data-target="p2BonusRsu" data-val="0">0</button>
+              <button type="button" class="chip-btn" data-target="p2BonusRsu" data-val="20000">+20k</button>
+              <button type="button" class="chip-btn" data-target="p2BonusRsu" data-val="65000">+65k</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">Enfants à charge (1 clic)</span>
+          </div>
+          <div class="children-pills" role="group" aria-label="Nombre d'enfants">
+            <button type="button" class="child-pill-btn" data-enfants="0">0</button>
+            <button type="button" class="child-pill-btn active" data-enfants="1">1</button>
+            <button type="button" class="child-pill-btn" data-enfants="2">2</button>
+            <button type="button" class="child-pill-btn" data-enfants="3">3</button>
+            <button type="button" class="child-pill-btn" data-enfants="4">4</button>
+            <button type="button" class="child-pill-btn" data-enfants="5">5</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">Statut de résidence</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Statut de résidence">
+            <button type="button" class="seg-btn active" data-field="statut" data-value="resident">Résident (Suisse)</button>
+            <button type="button" class="seg-btn" data-field="statut" data-value="frontalier">Frontalier</button>
+          </div>
+          <p class="field-hint" id="statutHint">Comparaison directe en tant que résident à Genève, Nyon (Vaud) et Zurich.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <span class="field-label">3e pilier A (déduction fiscale)</span>
+          </div>
+          <div class="segmented cols-3" role="group" aria-label="3e pilier A">
+            <button type="button" class="seg-btn active" data-field="pilier3aMode" data-value="0">0 CHF</button>
+            <button type="button" class="seg-btn" data-field="pilier3aMode" data-value="1">1× 7 258</button>
+            <button type="button" class="seg-btn" data-field="pilier3aMode" data-value="2">2× 14 516</button>
+          </div>
+          <p class="field-hint" id="pilier3aHint">Aucun versement 3a activé (plafond salarié LPP : 7 258 CHF/pers.).</p>
+        </div>
+
+        <label class="checkbox-card" style="margin-top:0;margin-bottom:8px;">
+          <input type="checkbox" id="allocFamCheck" checked>
+          <span>
+            <strong>Inclure allocations familiales cantonales</strong> (indicatif : GE 311 · VD 300 · ZH 215 CHF/mois/enfant).
+          </span>
+        </label>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="diffCantonsCheck" checked>
+          <span>
+            <strong>Appliquer le différentiel cantonal réaliste</strong> (résident : Nyon loyer −12 % / LAMal −11 % / crèche −5 % ; Zurich loyer +5 % / LAMal −20 % / Kita +30 % / ZVV max 85 CHF ; GE TPG max 70 CHF).
+          </span>
+        </label>
+      </div>
+
+      <!-- Block 3: Postes mensuels & change -->
+      <div class="card">
+        <h2 class="section-title">
+          <span>3. Postes mensuels &amp; coût de la vie</span>
+          <span class="section-step">Budget 7 postes</span>
+        </h2>
+
+        <div class="city-preset-box">
+          <div class="housing-group-label" style="margin-top:0;">Pré-remplir par grosse ville (selon foyer)</div>
+          <div class="chip-row" style="margin-bottom:0;" aria-label="Pré-remplir les dépenses par grande ville">
+            <button type="button" class="city-chip" data-city="geneve">Genève</button>
+            <button type="button" class="city-chip" data-city="nyon">Nyon</button>
+            <button type="button" class="city-chip" data-city="lausanne">Lausanne</button>
+            <button type="button" class="city-chip" data-city="zurich">Zurich</button>
+            <button type="button" class="city-chip" data-city="zoug">Zoug</button>
+            <button type="button" class="city-chip" data-city="bale">Bâle</button>
+            <button type="button" class="city-chip" data-city="berne">Berne</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" id="loyerBaseLabel" for="loyerInput">Loyer mensuel (base Genève)</label>
+            <div class="input-box">
+              <input type="number" id="loyerInput" min="0" max="15000" step="50" value="3100">
+              <span class="input-unit">CHF</span>
+            </div>
+          </div>
+          <div class="housing-group-label">Appartements proches (5–10 min)</div>
+          <div class="chip-row" aria-label="Exemples appartements proches">
+            <button type="button" class="housing-chip appt" data-housing="studio_40">Studio 40 m² · 1 950</button>
+            <button type="button" class="housing-chip appt" data-housing="appt_60">Appt 60 m² · 2 650</button>
+            <button type="button" class="housing-chip appt" data-housing="appt_80">Appt 80 m² · 3 350</button>
+            <button type="button" class="housing-chip appt" data-housing="appt_100">Appt 100 m² · 4 100</button>
+          </div>
+          <div class="housing-group-label">Maisons (10–20 min)</div>
+          <div class="chip-row" aria-label="Exemples maisons à 10-20 minutes">
+            <button type="button" class="housing-chip maison" data-housing="maison_80">Maison 80 m² · 3 600</button>
+            <button type="button" class="housing-chip maison" data-housing="maison_100">Maison 100 m² · 4 450</button>
+            <button type="button" class="housing-chip maison" data-housing="maison_140">Maison 140 m² · 5 300</button>
+          </div>
+          <input type="range" id="loyerRange" min="800" max="7000" step="50" value="3100" aria-label="Curseur loyer mensuel">
+          <div class="loyer-preview" id="loyerPreview"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" id="lamalBaseLabel" for="lamalInput">Primes LAMal foyer (base Genève)</label>
+            <div class="input-box">
+              <input type="number" id="lamalInput" min="0" max="5000" step="10" value="1150">
+              <span class="input-unit">CHF</span>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Paliers rapides LAMal">
+            <button type="button" class="chip-btn" data-target="lamal" data-val="550">550</button>
+            <button type="button" class="chip-btn" data-target="lamal" data-val="950">950</button>
+            <button type="button" class="chip-btn" data-target="lamal" data-val="1150">1 150</button>
+            <button type="button" class="chip-btn" data-target="lamal" data-val="1350">1 350</button>
+          </div>
+          <input type="range" id="lamalRange" min="250" max="2500" step="10" value="1150" aria-label="Curseur primes LAMal">
+        </div>
+
+        <div class="compact-grid-2">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="crecheInput">Crèche / para.</label>
+              <div class="input-box">
+                <input type="number" id="crecheInput" class="narrow" min="0" max="6000" step="50" value="0">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="Paliers rapides crèche">
+              <button type="button" class="chip-btn" data-target="creche" data-val="0">0</button>
+              <button type="button" class="chip-btn" data-target="creche" data-val="700">700</button>
+              <button type="button" class="chip-btn" data-target="creche" data-val="1400">1 400</button>
+              <button type="button" class="chip-btn" data-target="creche" data-val="2400">2 400</button>
+            </div>
+            <input type="range" id="crecheRange" min="0" max="3500" step="50" value="0" aria-label="Curseur crèche ou parascolaire">
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="transportInput">Transport</label>
+              <div class="input-box">
+                <input type="number" id="transportInput" class="narrow" min="0" max="1500" step="5" value="195">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="Paliers rapides transport">
+              <button type="button" class="chip-btn" data-target="transport" data-val="70">70</button>
+              <button type="button" class="chip-btn" data-target="transport" data-val="195">195</button>
+              <button type="button" class="chip-btn" data-target="transport" data-val="340">340</button>
+            </div>
+            <input type="range" id="transportRange" min="0" max="600" step="5" value="195" aria-label="Curseur transport">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" id="nourritureBaseLabel" for="nourritureInput">Nourriture / courses (base Genève)</label>
+            <div class="input-box">
+              <input type="number" id="nourritureInput" min="0" max="6000" step="50" value="1200">
+              <span class="input-unit">CHF</span>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Paliers rapides nourriture">
+            <button type="button" class="chip-btn" data-target="nourriture" data-val="500">500</button>
+            <button type="button" class="chip-btn" data-target="nourriture" data-val="950">950</button>
+            <button type="button" class="chip-btn" data-target="nourriture" data-val="1250">1 250</button>
+            <button type="button" class="chip-btn" data-target="nourriture" data-val="1600">1 600</button>
+          </div>
+          <input type="range" id="nourritureRange" min="200" max="3000" step="50" value="1200" aria-label="Curseur nourriture et courses">
+        </div>
+
+        <div class="compact-grid-2">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="facturesInput">Factures (élec, net, mobile, Serafe)</label>
+              <div class="input-box">
+                <input type="number" id="facturesInput" class="narrow" min="0" max="2000" step="10" value="300">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="Paliers rapides factures classiques">
+              <button type="button" class="chip-btn" data-target="factures" data-val="200">200</button>
+              <button type="button" class="chip-btn" data-target="factures" data-val="280">280</button>
+              <button type="button" class="chip-btn" data-target="factures" data-val="330">330</button>
+              <button type="button" class="chip-btn" data-target="factures" data-val="450">450</button>
+            </div>
+            <input type="range" id="facturesRange" min="0" max="800" step="10" value="300" aria-label="Curseur factures classiques">
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="assurancesInput">Assurances (RC, LCA, auto)</label>
+              <div class="input-box">
+                <input type="number" id="assurancesInput" class="narrow" min="0" max="3000" step="10" value="215">
+                <span class="input-unit">CHF</span>
+              </div>
+            </div>
+            <div class="chip-row" aria-label="Paliers rapides assurances hors LAMal">
+              <button type="button" class="chip-btn" data-target="assurances" data-val="120">120</button>
+              <button type="button" class="chip-btn" data-target="assurances" data-val="200">200</button>
+              <button type="button" class="chip-btn" data-target="assurances" data-val="250">250</button>
+              <button type="button" class="chip-btn" data-target="assurances" data-val="420">420 (+Auto)</button>
+            </div>
+            <input type="range" id="assurancesRange" min="0" max="1000" step="10" value="215" aria-label="Curseur assurances hors LAMal">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label class="field-label" for="tauxInput">Taux de change (1 CHF → EUR)</label>
+            <div class="input-box">
+              <input type="number" id="tauxInput" class="narrow" min="0.50" max="2.00" step="0.005" value="1.07">
+              <span class="input-unit">EUR</span>
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Paliers rapides taux de change">
+            <button type="button" class="chip-btn" data-target="tauxChange" data-val="1">1.00</button>
+            <button type="button" class="chip-btn" data-target="tauxChange" data-val="1.05">1.05</button>
+            <button type="button" class="chip-btn" data-target="tauxChange" data-val="1.07">1.07</button>
+            <button type="button" class="chip-btn" data-target="tauxChange" data-val="1.1">1.10</button>
+          </div>
+          <input type="range" id="tauxRange" min="0.90" max="1.25" step="0.005" value="1.07" aria-label="Curseur taux de change">
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Stack -->
+    <main class="results-stack" id="resultsAnchor">
+      <!-- Pinned Snapshot Comparison Banner -->
+      <section class="pin-compare-banner no-print" id="pinCompareBanner" aria-live="polite"></section>
+
+      <!-- Delta Banner -->
+      <section class="delta-banner" id="deltaBanner" aria-live="polite"></section>
+
+      <!-- Side-by-Side 3-Canton Comparison Grid -->
+      <section class="compare-grid" aria-label="Comparaison Genève vs Vaud (Nyon) vs Zurich">
+        <article class="canton-card ge" id="cardGe"></article>
+        <article class="canton-card vd" id="cardVd"></article>
+        <article class="canton-card zh" id="cardZh"></article>
+      </section>
+
+      <!-- Savings & 5-Year Wealth Projection -->
+      <section class="card wealth-card" id="wealthCard" aria-label="Capacité d'épargne et projection patrimoine 5 ans"></section>
+
+      <!-- Major Swiss Cities Expenses Comparison -->
+      <section class="card benchmark-card" aria-labelledby="cityExpTitle">
+        <div class="bench-head">
+          <h2 id="cityExpTitle">Postes de dépenses indicatifs par grosse ville (adaptés à votre foyer)</h2>
+          <span class="pill" id="cityHouseholdBadge">2 adultes, 1 enfant</span>
+        </div>
+
+        <div class="bench-insight">
+          <strong>Comparatif coût de la vie mensuel :</strong> montants indicatifs recalculés automatiquement selon votre foyer (<em>Solo / Couple</em>, <em>enfants</em>, <em>crèche/Kita</em>, <em>nourriture</em>, <em>factures classiques</em> et <em>assurances</em>). Cliquez sur <strong>Appliquer</strong> pour charger les 7 postes d'une ville dans le simulateur.
+        </div>
+
+        <div class="city-bars-wrap" id="cityVisualBars" aria-label="Comparatif visuel coût de la vie 7 villes"></div>
+
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Ville / Bassin</th>
+                <th>Loyer foyer <span class="muted-tag">(Appt 80m² / Maison 100m²)</span></th>
+                <th>LAMal foyer</th>
+                <th>Crèche / Kita</th>
+                <th>Transport</th>
+                <th>Nourriture / Fact. / Ass.</th>
+                <th>Total coût de la vie (7 postes)</th>
+                <th class="bench-action-col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cityExpensesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Euro Top Tech Benchmarks -->
+      <section class="card benchmark-card" aria-labelledby="benchTitle">
+        <div class="bench-head">
+          <h2 id="benchTitle">Repères Euro Top Tech &amp; Marché Suisse (indicatifs)</h2>
+          <span class="pill">Total Comp (Base + Bonus/RSU) · Suisse</span>
+        </div>
+
+        <div class="bench-insight">
+          <strong>Repère marché Euro Top Tech :</strong> Zurich concentre les grands centres d'ingénierie US et labos IA (Google, NVIDIA, Apple, Databricks, DeepMind) avec des packages totaux généralement <strong>+8 % à +14 % supérieurs à Genève</strong> à rôle équivalent, combinés à une fiscalité et des primes LAMal plus basses (malgré des loyers légèrement plus élevés).
+        </div>
+
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Segment / Niveau</th>
+                <th>Base indicative</th>
+                <th>Bonus / RSU</th>
+                <th>Total Comp (TC)</th>
+                <th class="bench-action-col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="bench-role">Marché Suisse Médian (SWE)</div>
+                  <div class="bench-sub">Éditeurs locaux, PME tech, services IT</div>
+                </td>
+                <td class="num">135k – 150k CHF</td>
+                <td class="num">0 – 15k CHF</td>
+                <td class="bench-tc num">~150k CHF <span class="muted-tag">(~160k €)</span></td>
+                <td class="bench-action-col"><button type="button" class="btn btn-xs bench-apply" data-scenario="150k">Simuler</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="bench-role">Genève · Banque Privée / Trading Tech</div>
+                  <div class="bench-sub">Senior SWE / Tech Lead · Pictet, Lombard Odier, négoce</div>
+                </td>
+                <td class="num">165k – 190k CHF</td>
+                <td class="num">15k – 30k CHF</td>
+                <td class="bench-tc num">175k – 215k CHF</td>
+                <td class="bench-action-col"><button type="button" class="btn btn-xs bench-apply" data-scenario="195k">Simuler</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="bench-role">Euro Top Tech Mid (L4)</div>
+                  <div class="bench-sub">3–6 ans exp. · Big Tech Zurich / Remote CH</div>
+                </td>
+                <td class="num">145k – 160k CHF</td>
+                <td class="num">55k – 80k CHF</td>
+                <td class="bench-tc num">~215k CHF <span class="muted-tag">(~230k €)</span></td>
+                <td class="bench-action-col"><button type="button" class="btn btn-xs bench-apply" data-scenario="ett_mid">Simuler</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="bench-role">Euro Top Tech Senior (L5)</div>
+                  <div class="bench-sub">7+ ans exp. · Google Zurich, NVIDIA, Apple, Databricks</div>
+                </td>
+                <td class="num">185k – 210k CHF</td>
+                <td class="num">100k – 140k CHF</td>
+                <td class="bench-tc num">~310k CHF <span class="muted-tag">(~332k €)</span></td>
+                <td class="bench-action-col"><button type="button" class="btn btn-xs bench-apply" data-scenario="ett_senior">Simuler</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="bench-role">Staff / AI Lab / Quant (L6+)</div>
+                  <div class="bench-sub">Google DeepMind, labos IA, fonds quant</div>
+                </td>
+                <td class="num">220k – 260k CHF</td>
+                <td class="num">150k – 220k CHF</td>
+                <td class="bench-tc num">~410k+ CHF <span class="muted-tag">(~439k+ €)</span></td>
+                <td class="bench-action-col"><button type="button" class="btn btn-xs bench-apply" data-scenario="ett_staff">Simuler</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Exports -->
+      <section class="card export-card no-print" aria-label="Exports et partage">
+        <div>
+          <strong style="font-size:0.92rem;">Partager ou archiver cette simulation</strong>
+          <div class="field-hint" style="margin-top:2px;">Copiez le tableau comparatif Genève / Vaud / Zurich en Markdown ou imprimez en PDF.</div>
+        </div>
+        <div class="export-buttons">
+          <button type="button" class="btn btn-emerald" id="btnCopyMd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copier résumé Markdown
+          </button>
+          <button type="button" class="btn" id="btnShareUrlExport">🔗 Copier lien partageable</button>
+          <button type="button" class="btn btn-primary" id="btnPrintPdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Exporter PDF (imprimer)
+          </button>
+        </div>
+      </section>
+
+      <!-- Indicative Methodology Disclaimer -->
+      <section class="disclaimer-box">
+        <strong>Estimations indicatives (non contractuelles) :</strong> cotisations sociales modélisées individuellement pour chaque partenaire actif (AVS/AI/APG 5,3 % sur Base + RSU, AC 1,1 % et AANP/IJM 0,9 % plafonnées à 148 200 CHF/personne, LPP salarié indicative sur salaire de base). En mode <strong>Marié(e)</strong>, l'impôt applique le splitting/quotient familial sur le revenu cumulé avec déduction double activité indicative ; en <strong>Concubinage</strong>, chaque partenaire est imposé séparément. Vérifiez votre situation exacte via les calculateurs officiels cantonaux (AFC Genève, ACI Vaud, Steueramt ZH).
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'cap_romand_net_reel_v5';
+      var LEGACY_KEYS = ['cap_romand_net_reel_v4', 'cap_romand_net_reel_v3', 'cap_romand_net_reel_v2', 'cap_romand_net_reel_v1'];
+      var PIN_STORAGE_KEY = 'cap_romand_pin_a_v5';
+      var THEME_STORAGE_KEY = 'cap_romand_theme';
+      var PILIER_3A_MAX = 7258;
+
+      var DEFAULT_STATE = {
+        brutAnnuel: 175000,
+        bonusRsu: 0,
+        p2BrutAnnuel: 0,
+        p2BonusRsu: 0,
+        nbMois: 13,
+        ageBracket: '35-44',
+        situation: 'marie',
+        enfants: 1,
+        statut: 'resident',
+        pilier3aMode: 0,
+        inclureAllocFam: true,
+        projRate: 0.05,
+        loyer: 3100,
+        housingPreset: null,
+        baseCity: 'geneve',
+        activeCityPreset: null,
+        lamal: 1150,
+        creche: 0,
+        transport: 195,
+        nourriture: 1200,
+        factures: 300,
+        assurances: 215,
+        tauxChange: 1.07,
+        appliquerDiffCantons: true,
+        activeScenario: 'couple_1rev'
+      };
+
+      var CITY_ORDER = ['geneve', 'nyon', 'lausanne', 'zurich', 'zoug', 'bale', 'berne'];
+
+      var CITY_EXPENSES = {
+        geneve: {
+          name: 'Genève',
+          sub: 'Canton de Genève',
+          rentIdx: 1.00, lamalIdx: 1.00, crecheIdx: 1.00, vieIdx: 1.00,
+          loyerSolo: 2350, loyerCouple: 3150, loyerFamille: 3900,
+          loyerAppt80: 3350, loyerMaison100: 4450,
+          lamalAdult: 550, lamalChild: 145, crechePerKid: 1300,
+          transport: 70, transportNote: 'TPG Unireso'
+        },
+        nyon: {
+          name: 'Nyon / La Côte',
+          sub: 'Vaud · 14 min Cornavin',
+          rentIdx: 0.88, lamalIdx: 0.89, crecheIdx: 0.95, vieIdx: 0.95,
+          loyerSolo: 2050, loyerCouple: 2750, loyerFamille: 3400,
+          loyerAppt80: 2950, loyerMaison100: 3920,
+          lamalAdult: 490, lamalChild: 130, crechePerKid: 1250,
+          transport: 195, transportNote: 'CFF Nyon↔GE'
+        },
+        lausanne: {
+          name: 'Lausanne',
+          sub: 'Capitale vaudoise',
+          rentIdx: 0.82, lamalIdx: 0.89, crecheIdx: 0.92, vieIdx: 0.93,
+          loyerSolo: 1900, loyerCouple: 2550, loyerFamille: 3150,
+          loyerAppt80: 2750, loyerMaison100: 3650,
+          lamalAdult: 490, lamalChild: 130, crechePerKid: 1200,
+          transport: 78, transportNote: 'TL Mobilis (ou CFF ~240)'
+        },
+        zurich: {
+          name: 'Zurich',
+          sub: 'Ville de Zurich (ZH)',
+          rentIdx: 1.05, lamalIdx: 0.80, crecheIdx: 1.30, vieIdx: 1.03,
+          loyerSolo: 2450, loyerCouple: 3300, loyerFamille: 4100,
+          loyerAppt80: 3520, loyerMaison100: 4670,
+          lamalAdult: 440, lamalChild: 115, crechePerKid: 2100,
+          transport: 85, transportNote: 'ZVV Zone 110'
+        },
+        zoug: {
+          name: 'Zoug / Zug',
+          sub: 'Hub fiscal & crypto/tech',
+          rentIdx: 1.11, lamalIdx: 0.71, crecheIdx: 1.25, vieIdx: 1.02,
+          loyerSolo: 2600, loyerCouple: 3500, loyerFamille: 4350,
+          loyerAppt80: 3700, loyerMaison100: 4950,
+          lamalAdult: 390, lamalChild: 100, crechePerKid: 2000,
+          transport: 95, transportNote: 'ZVB / S-Bahn'
+        },
+        bale: {
+          name: 'Bâle / Basel',
+          sub: 'Pharma & Life Sciences',
+          rentIdx: 0.78, lamalIdx: 0.94, crecheIdx: 1.08, vieIdx: 0.92,
+          loyerSolo: 1800, loyerCouple: 2450, loyerFamille: 3000,
+          loyerAppt80: 2600, loyerMaison100: 3450,
+          lamalAdult: 515, lamalChild: 135, crechePerKid: 1550,
+          transport: 80, transportNote: 'TNW urbain'
+        },
+        berne: {
+          name: 'Berne / Bern',
+          sub: 'Capitale fédérale',
+          rentIdx: 0.74, lamalIdx: 0.86, crecheIdx: 1.02, vieIdx: 0.91,
+          loyerSolo: 1750, loyerCouple: 2350, loyerFamille: 2900,
+          loyerAppt80: 2500, loyerMaison100: 3300,
+          lamalAdult: 475, lamalChild: 125, crechePerKid: 1450,
+          transport: 82, transportNote: 'Libero urbain'
+        }
+      };
+
+      function getHousingRentForCity(presetKey, cityKey) {
+        var preset = HOUSING_PRESETS[presetKey];
+        var city = CITY_EXPENSES[cityKey] || CITY_EXPENSES.geneve;
+        if (!preset) return 0;
+        return Math.round((preset.loyer * city.rentIdx) / 10) * 10;
+      }
+
+      function computeCityBudgetForHousehold(city, stateObj) {
+        var adults = stateObj.situation === 'celibataire' ? 1 : 2;
+        var kids = stateObj.enfants;
+        var loyer = kids >= 2 ? city.loyerFamille : (adults === 2 || kids === 1 ? city.loyerCouple : city.loyerSolo);
+        var lamal = adults * city.lamalAdult + kids * city.lamalChild;
+        var hasBothWorkingOrSoloParent = stateObj.situation === 'celibataire' || (stateObj.p2BrutAnnuel + stateObj.p2BonusRsu) > 0;
+        var creche = (kids > 0 && hasBothWorkingOrSoloParent) ? Math.min(3500, kids * city.crechePerKid) : 0;
+        var transport = city.transport;
+        var nourriture = Math.round(((adults * 475 + kids * 280) * city.vieIdx) / 10) * 10;
+        var factures = Math.round(((160 + adults * 60 + kids * 20) * city.vieIdx) / 5) * 5;
+        var assurances = 60 + adults * 65 + kids * 25;
+        var vieCourante = nourriture + factures + assurances;
+        return {
+          loyer: loyer,
+          lamal: lamal,
+          creche: creche,
+          transport: transport,
+          nourriture: nourriture,
+          factures: factures,
+          assurances: assurances,
+          vieCourante: vieCourante,
+          totalEssentiel: loyer + lamal + creche + transport + vieCourante
+        };
+      }
+
+      var HOUSING_PRESETS = {
+        studio_40: { label: 'Studio 40 m² (proche)', shortLabel: 'Studio 40 m²', loyer: 1950, zone: 'proche' },
+        appt_60: { label: 'Appt 60 m² (proche)', shortLabel: 'Appt 60 m²', loyer: 2650, zone: 'proche' },
+        appt_80: { label: 'Appt 80 m² (proche)', shortLabel: 'Appt 80 m²', loyer: 3350, zone: 'proche' },
+        appt_100: { label: 'Appt 100 m² (proche)', shortLabel: 'Appt 100 m²', loyer: 4100, zone: 'proche' },
+        maison_80: { label: 'Maison 80 m² (10–15 min)', shortLabel: 'Maison 80 m²', loyer: 3600, zone: 'maison_15' },
+        maison_100: { label: 'Maison 100 m² (10–15 min)', shortLabel: 'Maison 100 m²', loyer: 4450, zone: 'maison_15' },
+        maison_140: { label: 'Maison 140 m² (15–20 min)', shortLabel: 'Maison 140 m²', loyer: 5300, zone: 'maison_20' }
+      };
+
+      var SCENARIOS = {
+        // Row 1: Profils simples
+        'solo_classic': {
+          label: 'Solo classique',
+          brutAnnuel: 130000, bonusRsu: 0, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 13, situation: 'celibataire', enfants: 0, statut: 'resident',
+          loyer: 2200, lamal: 550, creche: 0, transport: 195,
+          nourriture: 520, factures: 220, assurances: 125,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'couple_1rev': {
+          label: 'Couple 1 revenu',
+          brutAnnuel: 175000, bonusRsu: 0, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 13, situation: 'marie', enfants: 1, statut: 'resident',
+          loyer: 3100, lamal: 1150, creche: 0, transport: 195,
+          nourriture: 1200, factures: 300, assurances: 215,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'couple_2classic': {
+          label: 'Couple 2 salaires classiques',
+          brutAnnuel: 140000, bonusRsu: 0, p2BrutAnnuel: 95000, p2BonusRsu: 0,
+          nbMois: 13, situation: 'marie', enfants: 1, statut: 'resident',
+          loyer: 3200, lamal: 1150, creche: 1400, transport: 195,
+          nourriture: 1200, factures: 300, assurances: 215,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'fam_tech_classic': {
+          label: 'Famille Tech + Classique',
+          brutAnnuel: 195000, bonusRsu: 0, p2BrutAnnuel: 90000, p2BonusRsu: 0,
+          nbMois: 13, situation: 'marie', enfants: 2, statut: 'resident',
+          loyer: 3600, lamal: 1320, creche: 1800, transport: 195,
+          nourriture: 1500, factures: 330, assurances: 250,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'ett_senior_solo': {
+          label: 'Solo Big Tech L5',
+          brutAnnuel: 195000, bonusRsu: 115000, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 12, situation: 'celibataire', enfants: 0, statut: 'resident',
+          loyer: 2900, lamal: 580, creche: 0, transport: 195,
+          nourriture: 520, factures: 220, assurances: 125,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'couple_power_tech': {
+          label: 'Couple Power Tech',
+          brutAnnuel: 235000, bonusRsu: 175000, p2BrutAnnuel: 120000, p2BonusRsu: 0,
+          nbMois: 12, situation: 'marie', enfants: 2, statut: 'resident',
+          loyer: 4400, lamal: 1320, creche: 2200, transport: 195,
+          nourriture: 1500, factures: 330, assurances: 250,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+
+        // Row 2: Offres & Euro Top Tech
+        '150k': {
+          label: 'Offre 150k CHF',
+          brutAnnuel: 150000, bonusRsu: 0, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 12, situation: 'celibataire', enfants: 0, statut: 'resident',
+          loyer: 2500, lamal: 580, creche: 0, transport: 195,
+          nourriture: 520, factures: 220, assurances: 125,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        '175k': {
+          label: 'Offre 175k CHF',
+          brutAnnuel: 175000, bonusRsu: 0, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 13, situation: 'marie', enfants: 1, statut: 'resident',
+          loyer: 3100, lamal: 1150, creche: 1400, transport: 195,
+          nourriture: 1200, factures: 300, assurances: 215,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        '195k': {
+          label: 'Lead 195k CHF',
+          brutAnnuel: 195000, bonusRsu: 0, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 13, situation: 'marie', enfants: 2, statut: 'resident',
+          loyer: 3500, lamal: 1320, creche: 1800, transport: 195,
+          nourriture: 1500, factures: 330, assurances: 250,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'ett_mid': {
+          label: 'Top Tech Mid L4 · 215k',
+          brutAnnuel: 150000, bonusRsu: 65000, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 12, situation: 'celibataire', enfants: 0, statut: 'resident',
+          loyer: 2700, lamal: 580, creche: 0, transport: 195,
+          nourriture: 520, factures: 220, assurances: 125,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'ett_senior': {
+          label: 'Big Tech Senior L5 · 310k',
+          brutAnnuel: 195000, bonusRsu: 115000, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 12, situation: 'marie', enfants: 1, statut: 'resident',
+          loyer: 3500, lamal: 1150, creche: 1400, transport: 195,
+          nourriture: 1200, factures: 300, assurances: 215,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        },
+        'ett_staff': {
+          label: 'Staff / AI Lab L6 · 410k',
+          brutAnnuel: 235000, bonusRsu: 175000, p2BrutAnnuel: 0, p2BonusRsu: 0,
+          nbMois: 12, situation: 'marie', enfants: 2, statut: 'resident',
+          loyer: 4200, lamal: 1320, creche: 1800, transport: 195,
+          nourriture: 1500, factures: 330, assurances: 250,
+          tauxChange: 1.07, appliquerDiffCantons: true
+        }
+      };
+
+      function clamp(val, min, max) {
+        if (!Number.isFinite(val)) return min;
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function sanitizeState(raw) {
+        var merged = Object.assign({}, DEFAULT_STATE, raw || {});
+        if (raw && raw.appliquerDiffNyon !== undefined && raw.appliquerDiffCantons === undefined) {
+          merged.appliquerDiffCantons = raw.appliquerDiffNyon;
+        }
+        merged.brutAnnuel = clamp(Number(merged.brutAnnuel), 40000, 600000);
+        merged.bonusRsu = clamp(Number(merged.bonusRsu), 0, 500000);
+        merged.p2BrutAnnuel = clamp(Number(merged.p2BrutAnnuel), 0, 500000);
+        merged.p2BonusRsu = clamp(Number(merged.p2BonusRsu), 0, 300000);
+        merged.nbMois = Number(merged.nbMois) === 12 ? 12 : 13;
+        if (merged.ageBracket !== '25-34' && merged.ageBracket !== '35-44' && merged.ageBracket !== '45-54' && merged.ageBracket !== '55+') {
+          merged.ageBracket = '35-44';
+        }
+        if (merged.situation !== 'celibataire' && merged.situation !== 'concubinage' && merged.situation !== 'marie') {
+          merged.situation = 'marie';
+        }
+        merged.enfants = Math.round(clamp(Number(merged.enfants), 0, 5));
+        merged.statut = merged.statut === 'frontalier' ? 'frontalier' : 'resident';
+        merged.pilier3aMode = Math.round(clamp(Number(merged.pilier3aMode), 0, 2));
+        merged.inclureAllocFam = merged.inclureAllocFam !== false;
+        merged.projRate = Number(merged.projRate) === 0 ? 0 : 0.05;
+        merged.loyer = clamp(Number(merged.loyer), 0, 15000);
+        if (!merged.housingPreset || !HOUSING_PRESETS[merged.housingPreset]) {
+          merged.housingPreset = null;
+        }
+        if (!merged.baseCity || !CITY_EXPENSES[merged.baseCity]) {
+          merged.baseCity = 'geneve';
+        }
+        if (!merged.activeCityPreset || !CITY_EXPENSES[merged.activeCityPreset]) {
+          merged.activeCityPreset = null;
+        }
+        merged.lamal = clamp(Number(merged.lamal), 0, 5000);
+        merged.creche = clamp(Number(merged.creche), 0, 6000);
+        merged.transport = clamp(Number(merged.transport), 0, 1500);
+        merged.nourriture = clamp(Number(merged.nourriture), 0, 6000);
+        merged.factures = clamp(Number(merged.factures), 0, 2000);
+        merged.assurances = clamp(Number(merged.assurances), 0, 3000);
+        merged.tauxChange = clamp(Number(merged.tauxChange), 0.5, 2.0);
+        merged.appliquerDiffCantons = Boolean(merged.appliquerDiffCantons);
+        return merged;
+      }
+
+      function calcSwissBracketTax(revParPart) {
+        if (revParPart <= 0) return 0;
+        var brackets = [
+          { limit: 18000, rate: 0.04 },
+          { limit: 40000, rate: 0.18 },
+          { limit: 75000, rate: 0.29 },
+          { limit: 120000, rate: 0.36 },
+          { limit: 175000, rate: 0.41 },
+          { limit: Infinity, rate: 0.44 }
+        ];
+        var tax = 0;
+        var prev = 0;
+        for (var i = 0; i < brackets.length; i++) {
+          var b = brackets[i];
+          if (revParPart <= prev) break;
+          var slice = Math.min(revParPart, b.limit) - prev;
+          if (slice > 0) tax += slice * b.rate;
+          prev = b.limit;
+        }
+        return tax;
+      }
+
+      function calcFrenchIrPerPart(revParPartEur) {
+        if (revParPartEur <= 0) return 0;
+        var brackets = [
+          { limit: 11497, rate: 0.00 },
+          { limit: 29315, rate: 0.11 },
+          { limit: 83823, rate: 0.30 },
+          { limit: 180294, rate: 0.41 },
+          { limit: Infinity, rate: 0.45 }
+        ];
+        var tax = 0;
+        var prev = 0;
+        for (var i = 0; i < brackets.length; i++) {
+          var b = brackets[i];
+          if (revParPartEur <= prev) break;
+          var slice = Math.min(revParPartEur, b.limit) - prev;
+          if (slice > 0) tax += slice * b.rate;
+          prev = b.limit;
+        }
+        return tax;
+      }
+
+      function zeroSocial() {
+        return { avsAiApg: 0, ac: 0, aanpIjm: 0, lpp: 0, total: 0 };
+      }
+
+      function getLppRates(ageBracket) {
+        if (ageBracket === '25-34') return { coord: 0.045, supra: 0.055 };
+        if (ageBracket === '45-54') return { coord: 0.085, supra: 0.095 };
+        if (ageBracket === '55+') return { coord: 0.100, supra: 0.110 };
+        return { coord: 0.060, supra: 0.070 };
+      }
+
+      function computeSocialAnnual(base, totalComp, ageBracket) {
+        if (totalComp <= 0) return zeroSocial();
+        var avsAiApg = totalComp * 0.053;
+        var ac = Math.min(totalComp, 148200) * 0.011;
+        var aanpIjm = Math.min(totalComp, 148200) * 0.009;
+        var rates = getLppRates(ageBracket);
+        var lpp = Math.max(0, Math.min(base, 88200) - 25725) * rates.coord + Math.max(0, base - 88200) * rates.supra;
+        var total = avsAiApg + ac + aanpIjm + lpp;
+        return {
+          avsAiApg: avsAiApg,
+          ac: ac,
+          aanpIjm: aanpIjm,
+          lpp: lpp,
+          total: total
+        };
+      }
+
+      function computeAllocFamMensuel(canton, enfants, inclureAllocFam) {
+        if (!inclureAllocFam || enfants <= 0) return 0;
+        if (canton === 'ge') {
+          return enfants <= 2 ? enfants * 311 : 622 + (enfants - 2) * 411;
+        }
+        if (canton === 'vd') {
+          return enfants <= 2 ? enfants * 300 : 600 + (enfants - 2) * 340;
+        }
+        return enfants * 215;
+      }
+
+      function computeSingleTax(totalComp, socialTotal, enfants, canton, statut, tauxChange, ded3a) {
+        if (totalComp <= 0) return 0;
+        var d3a = ded3a || 0;
+        if (canton === 'ge') {
+          var netImpGe = Math.max(0, totalComp - socialTotal - 6000 - d3a - enfants * 13000);
+          var factorGe = statut === 'frontalier' ? 1.02 : 1.0;
+          return calcSwissBracketTax(netImpGe) * factorGe;
+        }
+        if (canton === 'vd') {
+          if (statut === 'resident') {
+            var netImpVd = Math.max(0, totalComp - socialTotal - 6000 - d3a);
+            var quotientVd = 1.0 + enfants * 0.5;
+            return calcSwissBracketTax(netImpVd / quotientVd) * quotientVd * 1.02;
+          }
+          var netEur = Math.max(0, totalComp - socialTotal) * tauxChange;
+          var rfrEur = Math.max(0, netEur - Math.min(netEur * 0.10, 14171));
+          var childParts = enfants <= 2 ? enfants * 0.5 : 1.0 + (enfants - 2) * 1.0;
+          var totalParts = 1.0 + childParts;
+          var taxBase = calcFrenchIrPerPart(rfrEur);
+          var taxWithKids = calcFrenchIrPerPart(rfrEur / totalParts) * totalParts;
+          var maxAdv = (childParts / 0.5) * 1791;
+          var irEur = Math.max(0, taxBase - Math.min(taxBase - taxWithKids, maxAdv));
+          return irEur / tauxChange;
+        }
+        // Zurich (ZH)
+        var netImpZh = Math.max(0, totalComp - socialTotal - 6500 - d3a - enfants * 10000);
+        var zhRes = calcSwissBracketTax(netImpZh) * 0.78;
+        return statut === 'frontalier' ? zhRes * 1.35 : zhRes;
+      }
+
+      function computeCantonResult(state, canton) {
+        var p1Base = state.brutAnnuel;
+        var p1Rsu = state.bonusRsu;
+        var p1Total = p1Base + p1Rsu;
+
+        var isCouple = state.situation !== 'celibataire';
+        var p2Base = isCouple ? state.p2BrutAnnuel : 0;
+        var p2Rsu = isCouple ? state.p2BonusRsu : 0;
+        var p2Total = p2Base + p2Rsu;
+        var hasP2 = isCouple && p2Total > 0;
+
+        var socialP1 = computeSocialAnnual(p1Base, p1Total, state.ageBracket);
+        var socialP2 = hasP2 ? computeSocialAnnual(p2Base, p2Total, state.ageBracket) : zeroSocial();
+
+        var socialTotal = {
+          avsAiApg: socialP1.avsAiApg + socialP2.avsAiApg,
+          ac: socialP1.ac + socialP2.ac,
+          aanpIjm: socialP1.aanpIjm + socialP2.aanpIjm,
+          lpp: socialP1.lpp + socialP2.lpp,
+          total: socialP1.total + socialP2.total
+        };
+
+        var totalCompFoyer = p1Total + p2Total;
+        var pilier3aP1 = (state.pilier3aMode >= 1 && p1Total > 0) ? PILIER_3A_MAX : 0;
+        var pilier3aP2 = (state.pilier3aMode >= 2 && hasP2) ? PILIER_3A_MAX : 0;
+        var pilier3aTotal = pilier3aP1 + pilier3aP2;
+        var pilier3aMensuel = pilier3aTotal / 12;
+        var ded3aP1 = state.statut === 'resident' ? pilier3aP1 : 0;
+        var ded3aP2 = state.statut === 'resident' ? pilier3aP2 : 0;
+
+        function calcAnnualTaxForCanton(d1, d2) {
+          if (state.situation === 'celibataire') {
+            return computeSingleTax(p1Total, socialP1.total, state.enfants, canton, state.statut, state.tauxChange, d1);
+          }
+          if (state.situation === 'concubinage') {
+            return computeSingleTax(p1Total, socialP1.total, state.enfants, canton, state.statut, state.tauxChange, d1) +
+              (hasP2 ? computeSingleTax(p2Total, socialP2.total, 0, canton, state.statut, state.tauxChange, d2) : 0);
+          }
+          var p1NetSoc = Math.max(0, p1Total - socialP1.total);
+          var p2NetSoc = hasP2 ? Math.max(0, p2Total - socialP2.total) : 0;
+          var foyerNetSoc = p1NetSoc + p2NetSoc;
+          var dedDouble = hasP2 ? Math.min(10000, p2NetSoc) : 0;
+          var totalDed3a = d1 + d2;
+
+          if (canton === 'ge') {
+            var netImpGe = Math.max(0, foyerNetSoc - 6000 - dedDouble - totalDed3a - state.enfants * 13000);
+            var factorGe = state.statut === 'frontalier' ? 1.02 : 1.0;
+            return calcSwissBracketTax(netImpGe / 2.0) * 2.0 * factorGe;
+          }
+          if (canton === 'vd') {
+            if (state.statut === 'resident') {
+              var netImpVd = Math.max(0, foyerNetSoc - 6000 - 3000 - dedDouble - totalDed3a);
+              var quotientVd = 1.8 + state.enfants * 0.5;
+              return calcSwissBracketTax(netImpVd / quotientVd) * quotientVd * 1.02;
+            }
+            var p1Eur = p1NetSoc * state.tauxChange;
+            var p2Eur = p2NetSoc * state.tauxChange;
+            var rfrEur = Math.max(0, p1Eur - Math.min(p1Eur * 0.10, 14171)) +
+              (hasP2 ? Math.max(0, p2Eur - Math.min(p2Eur * 0.10, 14171)) : 0);
+            var childParts = state.enfants <= 2 ? state.enfants * 0.5 : 1.0 + (state.enfants - 2) * 1.0;
+            var totalParts = 2.0 + childParts;
+            var taxBase = calcFrenchIrPerPart(rfrEur / 2.0) * 2.0;
+            var taxWithKids = calcFrenchIrPerPart(rfrEur / totalParts) * totalParts;
+            var maxAdv = (childParts / 0.5) * 1791;
+            var irEur = Math.max(0, taxBase - Math.min(taxBase - taxWithKids, maxAdv));
+            return irEur / state.tauxChange;
+          }
+          var netImpZh = Math.max(0, foyerNetSoc - 6500 - dedDouble - totalDed3a - state.enfants * 10000);
+          var zhRes = calcSwissBracketTax(netImpZh / 1.9) * 1.9 * 0.78;
+          return state.statut === 'frontalier' ? zhRes * 1.35 : zhRes;
+        }
+
+        var taxAnnual = calcAnnualTaxForCanton(ded3aP1, ded3aP2);
+        var taxWithout3a = (ded3aP1 + ded3aP2) > 0 ? calcAnnualTaxForCanton(0, 0) : taxAnnual;
+        var taxSaving3aAnnuel = Math.max(0, taxWithout3a - taxAnnual);
+        var taxRegime = '';
+
+        if (canton === 'ge') {
+          taxRegime = state.statut === 'frontalier'
+            ? (state.situation === 'concubinage' ? 'Source GE · 2 décl.' : 'Impôt à la source GE')
+            : (state.situation === 'concubinage' ? 'GE · 2 décl. séparées' : 'Barème GE');
+        } else if (canton === 'vd') {
+          if (state.statut === 'resident') {
+            taxRegime = state.situation === 'concubinage' ? 'VD/Nyon · 2 décl.' : 'Barème VD / Nyon';
+          } else {
+            taxRegime = 'IR France (Accord VD 1983)';
+          }
+        } else {
+          taxRegime = state.statut === 'resident'
+            ? (state.situation === 'concubinage' ? 'Zurich · 2 décl.' : 'Barème Ville de Zurich')
+            : 'Grenzgänger DE · Zurich';
+        }
+
+        var allocFamMensuel = computeAllocFamMensuel(canton, state.enfants, state.inclureAllocFam);
+        var netSalaireAnnuel = Math.max(0, totalCompFoyer - socialTotal.total - taxAnnual);
+        var netMensuelSalaire = netSalaireAnnuel / 12;
+        var netAnnuel = netSalaireAnnuel + allocFamMensuel * 12;
+        var netMensuelLisse = netAnnuel / 12;
+        var netRatio = totalCompFoyer > 0 ? netSalaireAnnuel / totalCompFoyer : 0;
+        var totalBase = p1Base + p2Base;
+        var totalRsu = p1Rsu + p2Rsu;
+        var netMensuelCourant = state.nbMois === 13
+          ? (totalBase * netRatio) / 13 + (totalRsu * netRatio) / 12 + allocFamMensuel
+          : netMensuelLisse;
+        var tauxImpotEffectif = totalCompFoyer > 0 ? (taxAnnual / totalCompFoyer) * 100 : 0;
+
+        // Monthly expenses (7 posts)
+        var loyerCol = state.loyer;
+        var lamalCol = state.lamal;
+        var crecheCol = state.creche;
+        var transportCol = state.transport;
+        var nourritureCol = state.nourriture;
+        var facturesCol = state.factures;
+        var assurancesCol = state.assurances;
+
+        if (state.appliquerDiffCantons && state.statut === 'resident') {
+          var refCity = CITY_EXPENSES[state.baseCity] || CITY_EXPENSES.geneve;
+          var targetCity = canton === 'ge'
+            ? CITY_EXPENSES.geneve
+            : (canton === 'vd' ? CITY_EXPENSES.nyon : CITY_EXPENSES.zurich);
+
+          loyerCol = Math.round((state.loyer * (targetCity.rentIdx / refCity.rentIdx)) / 10) * 10;
+          lamalCol = Math.round((state.lamal * (targetCity.lamalIdx / refCity.lamalIdx)) / 5) * 5;
+          crecheCol = Math.round((state.creche * (targetCity.crecheIdx / refCity.crecheIdx)) / 10) * 10;
+          nourritureCol = Math.round((state.nourriture * (targetCity.vieIdx / refCity.vieIdx)) / 10) * 10;
+          facturesCol = Math.round((state.factures * (targetCity.vieIdx / refCity.vieIdx)) / 5) * 5;
+
+          if (state.transport === 0) {
+            transportCol = 0;
+          } else if (canton === 'ge') {
+            transportCol = Math.min(state.transport, 70);
+          } else if (canton === 'vd') {
+            transportCol = state.baseCity === 'nyon' ? state.transport : Math.max(state.transport, 195);
+          } else {
+            transportCol = Math.min(state.transport, 85);
+          }
+        }
+
+        var totalCharges = loyerCol + lamalCol + crecheCol + transportCol + nourritureCol + facturesCol + assurancesCol;
+        var resteAVivreChf = netMensuelLisse - totalCharges - pilier3aMensuel;
+        var resteAVivreEur = resteAVivreChf * state.tauxChange;
+        var epargneTotaleMensuelle = Math.max(0, resteAVivreChf) + pilier3aMensuel;
+        var tauxEpargne = netMensuelLisse > 0 ? (epargneTotaleMensuelle / netMensuelLisse) * 100 : 0;
+        var proj1AnChf = epargneTotaleMensuelle * 12;
+        var proj5AnsChf = state.projRate > 0
+          ? epargneTotaleMensuelle * ((Math.pow(1 + state.projRate / 12, 60) - 1) / (state.projRate / 12))
+          : epargneTotaleMensuelle * 60;
+        var ratioLogementLamal = netMensuelLisse > 0 ? ((loyerCol + lamalCol) / netMensuelLisse) * 100 : 100;
+        var isAlert40 = ratioLogementLamal > 40;
+
+        var commute = '';
+        var commuteMode = '';
+        var commuteLabel = canton === 'zh' ? 'Trajet Zürich HB' : 'Trajet Genève-Cornavin';
+        var housingObj = state.housingPreset ? HOUSING_PRESETS[state.housingPreset] : null;
+        var zone = housingObj ? housingObj.zone : null;
+
+        if (canton === 'ge') {
+          if (state.statut === 'resident') {
+            if (zone === 'proche') {
+              commute = '~8 – 15 min';
+            } else if (zone === 'maison_15') {
+              commute = '~15 – 22 min';
+            } else if (zone === 'maison_20') {
+              commute = '~20 – 30 min';
+            } else {
+              commute = '~12 – 20 min';
+            }
+            commuteMode = 'TPG tram / bus / vélo';
+          } else {
+            commute = '~30 – 45 min';
+            commuteMode = 'Léman Express / bus transfrontalier';
+          }
+        } else if (canton === 'vd') {
+          if (state.statut === 'resident') {
+            if (zone === 'proche') {
+              commute = '~14 – 20 min';
+            } else if (zone === 'maison_15') {
+              commute = '~18 – 26 min';
+            } else if (zone === 'maison_20') {
+              commute = '~22 – 32 min';
+            } else {
+              commute = '~14 – 22 min';
+            }
+            commuteMode = 'CFF RE direct Nyon → Cornavin (14 min)';
+          } else {
+            commute = '~35 – 55 min';
+            commuteMode = 'Pays de Gex → Nyon / CFF';
+          }
+        } else {
+          if (state.statut === 'resident') {
+            if (zone === 'proche') {
+              commute = '~8 – 14 min';
+            } else if (zone === 'maison_15') {
+              commute = '~15 – 22 min';
+            } else if (zone === 'maison_20') {
+              commute = '~20 – 28 min';
+            } else {
+              commute = '~10 – 18 min';
+            }
+            commuteMode = 'ZVV S-Bahn / tram → Zürich HB';
+          } else {
+            commute = '~45 – 65 min';
+            commuteMode = 'S-Bahn / DB frontière DE → Zürich HB';
+          }
+        }
+
+        return {
+          canton: canton,
+          title: canton === 'ge' ? 'Genève' : (canton === 'vd' ? 'Vaud / Nyon' : 'Zurich (ZH)'),
+          p1Total: p1Total,
+          p2Total: p2Total,
+          hasP2: hasP2,
+          totalCompFoyer: totalCompFoyer,
+          brutMensuelLisse: totalCompFoyer / 12,
+          socialMensuel: {
+            avsAiApg: socialTotal.avsAiApg / 12,
+            ac: socialTotal.ac / 12,
+            aanpIjm: socialTotal.aanpIjm / 12,
+            lpp: socialTotal.lpp / 12,
+            total: socialTotal.total / 12
+          },
+          taxMensuel: taxAnnual / 12,
+          tauxImpotEffectif: tauxImpotEffectif,
+          taxRegime: taxRegime,
+          netAnnuel: netAnnuel,
+          allocFamMensuel: allocFamMensuel,
+          netMensuelSalaire: netMensuelSalaire,
+          netMensuelLisse: netMensuelLisse,
+          netMensuelCourant: netMensuelCourant,
+          pilier3aMensuel: pilier3aMensuel,
+          pilier3aTotal: pilier3aTotal,
+          taxSaving3aAnnuel: taxSaving3aAnnuel,
+          epargneTotaleMensuelle: epargneTotaleMensuelle,
+          tauxEpargne: tauxEpargne,
+          proj1AnChf: proj1AnChf,
+          proj5AnsChf: proj5AnsChf,
+          charges: {
+            loyer: loyerCol,
+            lamal: lamalCol,
+            creche: crecheCol,
+            transport: transportCol,
+            nourriture: nourritureCol,
+            factures: facturesCol,
+            assurances: assurancesCol,
+            total: totalCharges
+          },
+          resteAVivreChf: resteAVivreChf,
+          resteAVivreEur: resteAVivreEur,
+          ratioLogementLamal: ratioLogementLamal,
+          isAlert40: isAlert40,
+          commute: commute,
+          commuteMode: commuteMode,
+          commuteLabel: commuteLabel
+        };
+      }
+
+      function computeComparison(state) {
+        var ge = computeCantonResult(state, 'ge');
+        var vd = computeCantonResult(state, 'vd');
+        var zh = computeCantonResult(state, 'zh');
+
+        var ranked = [ge, vd, zh].slice().sort(function (a, b) {
+          return b.resteAVivreChf - a.resteAVivreChf;
+        });
+
+        var diffVsSecondChf = ranked[0].resteAVivreChf - ranked[1].resteAVivreChf;
+        var diffVsLastChf = ranked[0].resteAVivreChf - ranked[2].resteAVivreChf;
+        var winner = diffVsLastChf < 5 ? 'tie' : ranked[0].canton;
+
+        return {
+          ge: ge,
+          vd: vd,
+          zh: zh,
+          ranked: ranked,
+          winner: winner,
+          second: ranked[1],
+          third: ranked[2],
+          diffVsSecondChf: diffVsSecondChf,
+          diffVsLastChf: diffVsLastChf
+        };
+      }
+
+      function fmtInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      }
+
+      function fmtChf(n) {
+        var sign = n < 0 ? '−' : '';
+        return sign + fmtInt(Math.abs(n)) + '\u00a0CHF';
+      }
+
+      function fmtEur(n) {
+        var sign = n < 0 ? '−' : '';
+        return sign + fmtInt(Math.abs(n)) + '\u00a0€';
+      }
+
+      function fmtPct(n) {
+        return n.toFixed(1).replace('.', ',') + '\u00a0%';
+      }
+
+      function householdLabel(state) {
+        if (state.situation === 'celibataire') return 'Célibataire';
+        var hasP2 = (state.p2BrutAnnuel + state.p2BonusRsu) > 0;
+        if (state.situation === 'concubinage') {
+          return hasP2 ? 'Concubinage · 2 revenus (2 décl.)' : 'Concubinage · 1 revenu';
+        }
+        return hasP2 ? 'Marié(e) · 2 revenus (décl. commune)' : 'Marié(e) · 1 revenu';
+      }
+
+      function buildMarkdownSummary(state, comp) {
+        var ge = comp.ge;
+        var vd = comp.vd;
+        var zh = comp.zh;
+        var enfText = state.enfants + (state.enfants > 1 ? ' enfants' : ' enfant');
+        var statText = state.statut === 'resident' ? 'Résident Suisse' : 'Frontalier';
+        var p1Total = state.brutAnnuel + state.bonusRsu;
+        var p2Total = state.situation !== 'celibataire' ? (state.p2BrutAnnuel + state.p2BonusRsu) : 0;
+        var foyerTotal = p1Total + p2Total;
+
+        var adv = comp.winner === 'tie'
+          ? 'Égalité quasi parfaite entre Genève, Vaud / Nyon et Zurich'
+          : comp.ranked[0].title + ' (+' + fmtChf(comp.diffVsSecondChf) + ' vs ' + comp.second.title + ', +' + fmtChf(comp.diffVsLastChf) + ' vs ' + comp.third.title + ' / mois)';
+
+        var p2Line = state.situation !== 'celibataire'
+          ? ' · P2 : ' + fmtChf(p2Total)
+          : '';
+        var housingText = state.housingPreset && HOUSING_PRESETS[state.housingPreset]
+          ? (' (' + HOUSING_PRESETS[state.housingPreset].label + ')')
+          : '';
+
+        var refCityName = (CITY_EXPENSES[state.baseCity] || CITY_EXPENSES.geneve).name;
+        var lines = [
+          '### Cap Romand & Zurich — Comparatif Net Réel & Reste à Vivre *(estimations indicatives)*',
+          '',
+          '- **Total brut Foyer** : ' + fmtChf(foyerTotal) + ' (P1 : ' + fmtChf(p1Total) + p2Line + ') · ' + state.nbMois + ' mois · LPP tranche `' + state.ageBracket + '`',
+          '- **Foyer** : ' + householdLabel(state) + ', ' + enfText + ', statut **' + statText + '**',
+          '- **3e pilier A & Alloc. fam.** : ' + (ge.pilier3aTotal > 0 ? fmtChf(ge.pilier3aTotal) + '/an' : '0 CHF') + ' · Alloc. fam. ' + (state.inclureAllocFam ? 'incluses' : 'désactivées'),
+          '- **Logement (base ' + refCityName + ')** : ' + fmtChf(state.loyer) + housingText,
+          '- **Taux de change** : 1 CHF = ' + state.tauxChange.toFixed(3) + ' EUR',
+          '- **Avantage Reste à vivre** : **' + adv + '**',
+          '',
+          '| Poste mensuel (lissé 12 mois) | Genève | Vaud / Nyon | Zurich (ZH) |',
+          '|---|---:|---:|---:|',
+          '| Brut total foyer (÷12) | ' + fmtChf(ge.brutMensuelLisse) + ' | ' + fmtChf(vd.brutMensuelLisse) + ' | ' + fmtChf(zh.brutMensuelLisse) + ' |',
+          '| Cotisations sociales | −' + fmtChf(ge.socialMensuel.total) + ' | −' + fmtChf(vd.socialMensuel.total) + ' | −' + fmtChf(zh.socialMensuel.total) + ' |',
+          '| Impôt indicatif (' + fmtPct(ge.tauxImpotEffectif) + ' / ' + fmtPct(vd.tauxImpotEffectif) + ' / ' + fmtPct(zh.tauxImpotEffectif) + ') | −' + fmtChf(ge.taxMensuel) + ' | −' + fmtChf(vd.taxMensuel) + ' | −' + fmtChf(zh.taxMensuel) + ' |',
+          '| Allocations familiales | +' + fmtChf(ge.allocFamMensuel) + ' | +' + fmtChf(vd.allocFamMensuel) + ' | +' + fmtChf(zh.allocFamMensuel) + ' |',
+          '| **Revenu net mensuel réel** | **' + fmtChf(ge.netMensuelLisse) + '** | **' + fmtChf(vd.netMensuelLisse) + '** | **' + fmtChf(zh.netMensuelLisse) + '** |',
+          '| Loyer | ' + fmtChf(ge.charges.loyer) + ' | ' + fmtChf(vd.charges.loyer) + ' | ' + fmtChf(zh.charges.loyer) + ' |',
+          '| Primes LAMal foyer | ' + fmtChf(ge.charges.lamal) + ' | ' + fmtChf(vd.charges.lamal) + ' | ' + fmtChf(zh.charges.lamal) + ' |',
+          '| Crèche / parascolaire | ' + fmtChf(ge.charges.creche) + ' | ' + fmtChf(vd.charges.creche) + ' | ' + fmtChf(zh.charges.creche) + ' |',
+          '| Transport | ' + fmtChf(ge.charges.transport) + ' | ' + fmtChf(vd.charges.transport) + ' | ' + fmtChf(zh.charges.transport) + ' |',
+          '| Nourriture / courses | ' + fmtChf(ge.charges.nourriture) + ' | ' + fmtChf(vd.charges.nourriture) + ' | ' + fmtChf(zh.charges.nourriture) + ' |',
+          '| Factures (élec, net, mobile, Serafe) | ' + fmtChf(ge.charges.factures) + ' | ' + fmtChf(vd.charges.factures) + ' | ' + fmtChf(zh.charges.factures) + ' |',
+          '| Assurances (RC, LCA, auto) | ' + fmtChf(ge.charges.assurances) + ' | ' + fmtChf(vd.charges.assurances) + ' | ' + fmtChf(zh.charges.assurances) + ' |',
+          '| **Total coût de la vie** | **' + fmtChf(ge.charges.total) + '** | **' + fmtChf(vd.charges.total) + '** | **' + fmtChf(zh.charges.total) + '** |',
+          '| Versement 3e pilier A / mois | −' + fmtChf(ge.pilier3aMensuel) + ' | −' + fmtChf(vd.pilier3aMensuel) + ' | −' + fmtChf(zh.pilier3aMensuel) + ' |',
+          '| **Reste à vivre net (CHF)** | **' + fmtChf(ge.resteAVivreChf) + '** | **' + fmtChf(vd.resteAVivreChf) + '** | **' + fmtChf(zh.resteAVivreChf) + '** |',
+          '| **Reste à vivre net (EUR)** | **' + fmtEur(ge.resteAVivreEur) + '** | **' + fmtEur(vd.resteAVivreEur) + '** | **' + fmtEur(zh.resteAVivreEur) + '** |',
+          '| Taux d\'épargne / Proj. 5 ans | ' + fmtPct(ge.tauxEpargne) + ' · ' + fmtChf(ge.proj5AnsChf) + ' | ' + fmtPct(vd.tauxEpargne) + ' · ' + fmtChf(vd.proj5AnsChf) + ' | ' + fmtPct(zh.tauxEpargne) + ' · ' + fmtChf(zh.proj5AnsChf) + ' |',
+          '| Ratio Loyer + LAMal / Net | ' + fmtPct(ge.ratioLogementLamal) + (ge.isAlert40 ? ' (>40%)' : '') + ' | ' + fmtPct(vd.ratioLogementLamal) + (vd.isAlert40 ? ' (>40%)' : '') + ' | ' + fmtPct(zh.ratioLogementLamal) + (zh.isAlert40 ? ' (>40%)' : '') + ' |',
+          '| Trajet hub | ' + ge.commute + ' | ' + vd.commute + ' | ' + zh.commute + ' |',
+          '',
+          '_Mentions : estimations indicatives non contractuelles basées sur des barèmes moyens._'
+        ];
+        return lines.join('\n');
+      }
+
+      window.__capRomand = {
+        computeComparison: computeComparison,
+        buildMarkdownSummary: buildMarkdownSummary,
+        SCENARIOS: SCENARIOS,
+        DEFAULT_STATE: DEFAULT_STATE
+      };
+
+      // State loading: URL (?s=...) -> localStorage v5 -> legacy v4/v3/v2/v1
+      var state = Object.assign({}, DEFAULT_STATE);
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlStateRaw = params.get('s');
+        if (urlStateRaw) {
+          state = sanitizeState(JSON.parse(urlStateRaw));
+        } else {
+          var savedRaw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEYS[0]) || localStorage.getItem(LEGACY_KEYS[1]) || localStorage.getItem(LEGACY_KEYS[2]) || localStorage.getItem(LEGACY_KEYS[3]);
+          if (savedRaw) {
+            state = sanitizeState(JSON.parse(savedRaw));
+          }
+        }
+      } catch (e) {
+        state = Object.assign({}, DEFAULT_STATE);
+      }
+
+      var pinnedSnapshot = null;
+      try {
+        var pinRaw = localStorage.getItem(PIN_STORAGE_KEY);
+        if (pinRaw) pinnedSnapshot = JSON.parse(pinRaw);
+      } catch (e) {
+        pinnedSnapshot = null;
+      }
+
+      var currentTheme = 'light';
+      try {
+        if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') currentTheme = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', currentTheme);
+
+      var els = {
+        totalFoyerDisplay: document.getElementById('totalFoyerDisplay'),
+        p1SummaryLine: document.getElementById('p1SummaryLine'),
+        p2SummaryLine: document.getElementById('p2SummaryLine'),
+        brutInput: document.getElementById('brutInput'),
+        brutRange: document.getElementById('brutRange'),
+        rsuInput: document.getElementById('rsuInput'),
+        rsuRange: document.getElementById('rsuRange'),
+        situationHint: document.getElementById('situationHint'),
+        addPartnerCta: document.getElementById('addPartnerCta'),
+        btnAddPartnerClassic: document.getElementById('btnAddPartnerClassic'),
+        btnAddPartnerZero: document.getElementById('btnAddPartnerZero'),
+        p2Panel: document.getElementById('p2Panel'),
+        p2ModeBadge: document.getElementById('p2ModeBadge'),
+        p2BrutInput: document.getElementById('p2BrutInput'),
+        p2BrutRange: document.getElementById('p2BrutRange'),
+        p2RsuInput: document.getElementById('p2RsuInput'),
+        statutHint: document.getElementById('statutHint'),
+        pilier3aHint: document.getElementById('pilier3aHint'),
+        allocFamCheck: document.getElementById('allocFamCheck'),
+        diffCantonsCheck: document.getElementById('diffCantonsCheck'),
+        loyerInput: document.getElementById('loyerInput'),
+        loyerRange: document.getElementById('loyerRange'),
+        loyerBaseLabel: document.getElementById('loyerBaseLabel'),
+        lamalBaseLabel: document.getElementById('lamalBaseLabel'),
+        loyerPreview: document.getElementById('loyerPreview'),
+        lamalInput: document.getElementById('lamalInput'),
+        lamalRange: document.getElementById('lamalRange'),
+        crecheInput: document.getElementById('crecheInput'),
+        crecheRange: document.getElementById('crecheRange'),
+        transportInput: document.getElementById('transportInput'),
+        transportRange: document.getElementById('transportRange'),
+        nourritureBaseLabel: document.getElementById('nourritureBaseLabel'),
+        nourritureInput: document.getElementById('nourritureInput'),
+        nourritureRange: document.getElementById('nourritureRange'),
+        facturesInput: document.getElementById('facturesInput'),
+        facturesRange: document.getElementById('facturesRange'),
+        assurancesInput: document.getElementById('assurancesInput'),
+        assurancesRange: document.getElementById('assurancesRange'),
+        tauxInput: document.getElementById('tauxInput'),
+        tauxRange: document.getElementById('tauxRange'),
+        stickyKpiBar: document.getElementById('stickyKpiBar'),
+        pinCompareBanner: document.getElementById('pinCompareBanner'),
+        deltaBanner: document.getElementById('deltaBanner'),
+        cardGe: document.getElementById('cardGe'),
+        cardVd: document.getElementById('cardVd'),
+        cardZh: document.getElementById('cardZh'),
+        wealthCard: document.getElementById('wealthCard'),
+        cityHouseholdBadge: document.getElementById('cityHouseholdBadge'),
+        cityVisualBars: document.getElementById('cityVisualBars'),
+        cityExpensesBody: document.getElementById('cityExpensesBody'),
+        printSummary: document.getElementById('printSummary'),
+        saveStatus: document.getElementById('saveStatus'),
+        btnThemeToggle: document.getElementById('btnThemeToggle'),
+        btnPinSnapshot: document.getElementById('btnPinSnapshot'),
+        btnShareUrl: document.getElementById('btnShareUrl'),
+        btnShareUrlExport: document.getElementById('btnShareUrlExport'),
+        btnReset: document.getElementById('btnReset'),
+        btnCopyMd: document.getElementById('btnCopyMd'),
+        btnPrintPdf: document.getElementById('btnPrintPdf'),
+        toast: document.getElementById('toast')
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          els.saveStatus.textContent = 'Sauvegardé';
+        } catch (e) {
+          els.saveStatus.textContent = 'Session locale';
+        }
+      }
+
+      function renderCard(col, isWinner, isTie, nbMois, stateObj) {
+        var badgeHtml = '';
+        if (isTie) {
+          badgeHtml = '<span class="winner-badge tie">≈ Équivalent</span>';
+        } else if (isWinner) {
+          badgeHtml = '<span class="winner-badge ' + col.canton + '">N°1 Reste à vivre</span>';
+        }
+
+        var alertCls = col.isAlert40 ? 'warn' : 'ok';
+        var barWidth = Math.min(100, Math.max(0, col.ratioLogementLamal));
+        var alertMsg = col.isAlert40
+          ? 'Seuil 40 % dépassé : Loyer + LAMal = ' + fmtPct(col.ratioLogementLamal) + ' du net'
+          : 'Équilibre sain : Loyer + LAMal = ' + fmtPct(col.ratioLogementLamal) + ' (≤ 40 %)';
+
+        var thirteenthNote = nbMois === 13
+          ? '<span>Versé/m (base ÷13) : <strong class="num">' + fmtChf(col.netMensuelCourant) + '</strong></span>'
+          : '<span>Versement sur 12 mois</span>';
+
+        var subLoc = '';
+        if (col.canton === 'ge') {
+          subLoc = stateObj.statut === 'resident' ? 'Résident GE' : 'Frontalier GE';
+        } else if (col.canton === 'vd') {
+          subLoc = stateObj.statut === 'resident' ? 'Résident Nyon (VD)' : 'Frontalier VD';
+        } else {
+          subLoc = stateObj.statut === 'resident' ? 'Résident Zurich (ZH)' : 'Grenzgänger ZH';
+        }
+        var subTitle = subLoc + ' · ' + householdLabel(stateObj);
+
+        var partnerRows = col.hasP2
+          ? '<tr class="bd-sub"><td>dont Partenaire 1 (' + fmtChf(col.p1Total) + '/an)</td><td class="val">' + fmtChf(col.p1Total / 12) + '</td></tr>' +
+            '<tr class="bd-sub"><td>dont Partenaire 2 (' + fmtChf(col.p2Total) + '/an)</td><td class="val">' + fmtChf(col.p2Total / 12) + '</td></tr>'
+          : (stateObj.bonusRsu > 0
+            ? '<tr class="bd-sub"><td>dont Base (' + fmtChf(stateObj.brutAnnuel) + '/an)</td><td class="val">' + fmtChf(stateObj.brutAnnuel / 12) + '</td></tr>' +
+              '<tr class="bd-sub"><td>dont Bonus / RSU (' + fmtChf(stateObj.bonusRsu) + '/an)</td><td class="val">' + fmtChf(stateObj.bonusRsu / 12) + '</td></tr>'
+            : '');
+
+        var transportLabel = col.canton === 'zh'
+          ? 'Transport (ZVV / CFF)'
+          : 'Transport (CFF / Léman Express / TPG)';
+
+        // Stacked breakdown relative to brutMensuelLisse + allocFamMensuel
+        var grossInflow = Math.max(1, col.brutMensuelLisse + col.allocFamMensuel);
+        var pctTaxSoc = ((col.socialMensuel.total + col.taxMensuel) / grossInflow) * 100;
+        var pctHousingLamal = ((col.charges.loyer + col.charges.lamal) / grossInflow) * 100;
+        var pctOtherLiving = ((col.charges.total - col.charges.loyer - col.charges.lamal) / grossInflow) * 100;
+        var pct3a = (col.pilier3aMensuel / grossInflow) * 100;
+        var pctFree = Math.max(0, (col.resteAVivreChf / grossInflow) * 100);
+
+        var allocRowHtml = col.allocFamMensuel > 0
+          ? '    <tr><td>+ Allocations familiales <span class="muted-tag">(canton)</span></td><td class="val pos-val">+' + fmtChf(col.allocFamMensuel) + '</td></tr>'
+          : '';
+
+        var saveBadgeHtml = col.taxSaving3aAnnuel > 0
+          ? '<span class="saving-pill">Éco. impôt +' + fmtInt(col.taxSaving3aAnnuel) + '/an</span>'
+          : '';
+
+        var pilier3aRowHtml = col.pilier3aMensuel > 0
+          ? '    <tr><td>Versement 3e pilier A ' + saveBadgeHtml + '</td><td class="val">−' + fmtChf(col.pilier3aMensuel) + '</td></tr>'
+          : '';
+
+        return [
+          '<div class="canton-header">',
+          '  <div>',
+          '    <h3 class="canton-name">' + col.title + '</h3>',
+          '    <p class="canton-sub">' + subTitle + '</p>',
+          '  </div>',
+          badgeHtml,
+          '</div>',
+          '<div class="hero-kpi">',
+          '  <div class="hero-label">Reste à vivre net mensuel</div>',
+          '  <div class="hero-values">',
+          '    <span class="hero-chf num ' + (col.resteAVivreChf < 0 ? 'negative' : '') + '">' + fmtChf(col.resteAVivreChf) + '</span>',
+          '    <span class="hero-eur num">' + fmtEur(col.resteAVivreEur) + '</span>',
+          '  </div>',
+          '  <div class="hero-sub">',
+          '    <span>Net foyer / an : <strong class="num">' + fmtChf(col.netAnnuel) + '</strong></span>',
+          '    ' + thirteenthNote,
+          '  </div>',
+          '</div>',
+          '<div class="stacked-bar-wrap">',
+          '  <div class="stacked-bar-head"><span>Répartition du revenu brut</span><span class="num">Taux épargne : ' + fmtPct(col.tauxEpargne) + '</span></div>',
+          '  <div class="stacked-bar" aria-hidden="true">',
+          '    <div class="stacked-seg seg-tax" style="width:' + pctTaxSoc.toFixed(1) + '%"></div>',
+          '    <div class="stacked-seg seg-housing" style="width:' + pctHousingLamal.toFixed(1) + '%"></div>',
+          '    <div class="stacked-seg seg-living" style="width:' + pctOtherLiving.toFixed(1) + '%"></div>',
+          (pct3a > 0 ? '    <div class="stacked-seg seg-3a" style="width:' + pct3a.toFixed(1) + '%"></div>' : ''),
+          '    <div class="stacked-seg seg-free" style="width:' + pctFree.toFixed(1) + '%"></div>',
+          '  </div>',
+          '  <div class="stacked-legend num">',
+          '    <span class="legend-item"><span class="legend-dot seg-tax"></span>Impôts/Soc ' + Math.round(pctTaxSoc) + '%</span>',
+          '    <span class="legend-item"><span class="legend-dot seg-housing"></span>Logt/LAMal ' + Math.round(pctHousingLamal) + '%</span>',
+          '    <span class="legend-item"><span class="legend-dot seg-living"></span>Vie ' + Math.round(pctOtherLiving) + '%</span>',
+          (pct3a > 0 ? '    <span class="legend-item"><span class="legend-dot seg-3a"></span>3a ' + Math.round(pct3a) + '%</span>' : ''),
+          '    <span class="legend-item"><span class="legend-dot seg-free"></span>Libre ' + Math.round(pctFree) + '%</span>',
+          '  </div>',
+          '</div>',
+          '<div class="status-strip">',
+          '  <div class="alert-box ' + alertCls + '">',
+          '    <div class="alert-top">',
+          '      <span>' + (col.isAlert40 ? '⚠ Alerte seuil 40 %' : '✓ Seuil logement + LAMal') + '</span>',
+          '      <span class="num">' + fmtPct(col.ratioLogementLamal) + '</span>',
+          '    </div>',
+          '    <div class="progress-track"><div class="progress-fill ' + alertCls + '" style="width:' + barWidth.toFixed(1) + '%"></div></div>',
+          '    <div style="margin-top:4px;font-size:0.73rem;">' + alertMsg + '</div>',
+          '  </div>',
+          '  <div class="commute-pill">',
+          '    <span><strong>' + col.commuteLabel + '</strong> · ' + col.commuteMode + '</span>',
+          '    <span class="commute-time num">' + col.commute + '</span>',
+          '  </div>',
+          '</div>',
+          '<div class="breakdown">',
+          '  <table class="bd-table">',
+          '    <tr class="bd-group-head"><td colspan="2">Revenus foyer &amp; prélèvements (lissé / mois)</td></tr>',
+          '    <tr><td>Brut total foyer (÷12)</td><td class="val">' + fmtChf(col.brutMensuelLisse) + '</td></tr>',
+          partnerRows,
+          '    <tr><td>Cotisations sociales <span class="muted-tag">(LPP ' + stateObj.ageBracket + ')</span></td><td class="val neg-val">−' + fmtChf(col.socialMensuel.total) + '</td></tr>',
+          '    <tr class="bd-sub"><td>dont AVS/AI/APG (5,3 %)</td><td class="val">−' + fmtChf(col.socialMensuel.avsAiApg) + '</td></tr>',
+          '    <tr class="bd-sub"><td>dont AC + AANP/IJM</td><td class="val">−' + fmtChf(col.socialMensuel.ac + col.socialMensuel.aanpIjm) + '</td></tr>',
+          '    <tr class="bd-sub"><td>dont LPP indicative (' + stateObj.ageBracket + ')</td><td class="val">−' + fmtChf(col.socialMensuel.lpp) + '</td></tr>',
+          '    <tr><td>Impôt indicatif <span class="muted-tag">(' + fmtPct(col.tauxImpotEffectif) + ' · ' + col.taxRegime + ')</span></td><td class="val neg-val">−' + fmtChf(col.taxMensuel) + '</td></tr>',
+          allocRowHtml,
+          '    <tr class="bd-total-row"><td>= Revenu net mensuel réel</td><td class="val">' + fmtChf(col.netMensuelLisse) + '</td></tr>',
+          '    <tr class="bd-group-head"><td colspan="2">Charges familiales &amp; coût de la vie</td></tr>',
+          '    <tr><td>Loyer mensuel</td><td class="val">−' + fmtChf(col.charges.loyer) + '</td></tr>',
+          '    <tr><td>Primes LAMal foyer</td><td class="val">−' + fmtChf(col.charges.lamal) + '</td></tr>',
+          '    <tr><td>Crèche / parascolaire</td><td class="val">−' + fmtChf(col.charges.creche) + '</td></tr>',
+          '    <tr><td>' + transportLabel + '</td><td class="val">−' + fmtChf(col.charges.transport) + '</td></tr>',
+          '    <tr><td>Nourriture / courses</td><td class="val">−' + fmtChf(col.charges.nourriture) + '</td></tr>',
+          '    <tr><td>Factures (élec, net, mobile, Serafe)</td><td class="val">−' + fmtChf(col.charges.factures) + '</td></tr>',
+          '    <tr><td>Assurances (RC, LCA, auto)</td><td class="val">−' + fmtChf(col.charges.assurances) + '</td></tr>',
+          '    <tr class="bd-total-row"><td>= Total coût de la vie</td><td class="val neg-val">−' + fmtChf(col.charges.total) + '</td></tr>',
+          pilier3aRowHtml,
+          '    <tr class="bd-final-row"><td>= Reste à vivre net / mois<div class="muted-tag">Épargne libre · Proj. 5 ans : ' + fmtChf(col.proj5AnsChf) + '</div></td><td class="val ' + (col.resteAVivreChf >= 0 ? 'pos-val' : 'neg-val') + '">' + fmtChf(col.resteAVivreChf) + '<div class="muted-tag">' + fmtEur(col.resteAVivreEur) + '</div></td></tr>',
+          '  </table>',
+          '</div>'
+        ].join('');
+      }
+
+      function syncChipsActive() {
+        var chips = document.querySelectorAll('.chip-btn');
+        for (var i = 0; i < chips.length; i++) {
+          var ch = chips[i];
+          var target = ch.getAttribute('data-target');
+          var val = parseFloat(ch.getAttribute('data-val'));
+          var current = Number(state[target]);
+          ch.classList.toggle('active', Math.abs(current - val) < 0.0001);
+        }
+      }
+
+      function syncInputsFromState() {
+        els.brutInput.value = state.brutAnnuel;
+        els.brutRange.value = clamp(state.brutAnnuel, 80000, 300000);
+        els.rsuInput.value = state.bonusRsu;
+        els.rsuRange.value = clamp(state.bonusRsu, 0, 250000);
+        els.p2BrutInput.value = state.p2BrutAnnuel;
+        els.p2BrutRange.value = clamp(state.p2BrutAnnuel, 0, 250000);
+        els.p2RsuInput.value = state.p2BonusRsu;
+        var refCityObj = CITY_EXPENSES[state.baseCity] || CITY_EXPENSES.geneve;
+        els.loyerBaseLabel.textContent = 'Loyer mensuel (base ' + refCityObj.name + ')';
+        els.lamalBaseLabel.textContent = 'Primes LAMal foyer (base ' + refCityObj.name + ')';
+        els.nourritureBaseLabel.textContent = 'Nourriture / courses (base ' + refCityObj.name + ')';
+        els.loyerInput.value = state.loyer;
+        els.loyerRange.value = clamp(state.loyer, 800, 7000);
+        var hChips = document.querySelectorAll('.housing-chip');
+        for (var h = 0; h < hChips.length; h++) {
+          var hc = hChips[h];
+          var hKey = hc.getAttribute('data-housing');
+          var hPreset = HOUSING_PRESETS[hKey];
+          if (hPreset) {
+            hc.textContent = hPreset.shortLabel + ' · ' + fmtInt(getHousingRentForCity(hKey, state.baseCity));
+          }
+          hc.classList.toggle('active', hKey === state.housingPreset);
+        }
+        var cChips = document.querySelectorAll('.city-chip');
+        for (var ci = 0; ci < cChips.length; ci++) {
+          var cc = cChips[ci];
+          cc.classList.toggle('active', cc.getAttribute('data-city') === state.baseCity);
+        }
+        els.lamalInput.value = state.lamal;
+        els.lamalRange.value = clamp(state.lamal, 250, 2500);
+        els.crecheInput.value = state.creche;
+        els.crecheRange.value = clamp(state.creche, 0, 3500);
+        els.transportInput.value = state.transport;
+        els.transportRange.value = clamp(state.transport, 0, 600);
+        els.nourritureInput.value = state.nourriture;
+        els.nourritureRange.value = clamp(state.nourriture, 200, 3000);
+        els.facturesInput.value = state.factures;
+        els.facturesRange.value = clamp(state.factures, 0, 800);
+        els.assurancesInput.value = state.assurances;
+        els.assurancesRange.value = clamp(state.assurances, 0, 1000);
+        els.tauxInput.value = state.tauxChange;
+        els.tauxRange.value = clamp(state.tauxChange, 0.90, 1.25);
+        els.allocFamCheck.checked = state.inclureAllocFam;
+        els.diffCantonsCheck.checked = state.appliquerDiffCantons;
+
+        els.btnThemeToggle.textContent = currentTheme === 'dark' ? '☀️ Clair' : '🌙 Sombre';
+        els.btnPinSnapshot.textContent = pinnedSnapshot ? '📌 Réf. A active' : '📌 Épingler réf. A';
+        els.btnPinSnapshot.classList.toggle('btn-primary', Boolean(pinnedSnapshot));
+
+        // Toggle P2 panel vs Add Partner CTA
+        var isSolo = state.situation === 'celibataire';
+        els.addPartnerCta.style.display = isSolo ? 'flex' : 'none';
+        els.p2Panel.style.display = isSolo ? 'none' : 'block';
+        els.p2ModeBadge.textContent = state.situation === 'concubinage' ? '2 décl. séparées' : 'Décl. commune';
+
+        els.situationHint.textContent = state.situation === 'celibataire'
+          ? 'Imposition individuelle (barème personne seule).'
+          : (state.situation === 'concubinage'
+            ? 'Concubinage : chaque partenaire est imposé séparément sur son propre revenu.'
+            : 'Marié(e) : déclaration fiscale commune (splitting / quotient familial).');
+
+        els.statutHint.textContent = state.statut === 'resident'
+          ? 'Comparaison directe en tant que résident à Genève, Nyon (Vaud) et Zurich.'
+          : 'Statut frontalier : source GE vs IR France (accord VD 1983) vs Grenzgänger DE (Zurich).';
+
+        var segButtons = document.querySelectorAll('.seg-btn');
+        for (var i = 0; i < segButtons.length; i++) {
+          var btn = segButtons[i];
+          var field = btn.getAttribute('data-field');
+          var val = btn.getAttribute('data-value');
+          btn.classList.toggle('active', String(state[field]) === val);
+        }
+
+        var childBtns = document.querySelectorAll('.child-pill-btn');
+        for (var k = 0; k < childBtns.length; k++) {
+          var cb = childBtns[k];
+          cb.classList.toggle('active', Number(cb.getAttribute('data-enfants')) === state.enfants);
+        }
+
+        var scenButtons = document.querySelectorAll('.scenario-btn');
+        for (var j = 0; j < scenButtons.length; j++) {
+          var sbtn = scenButtons[j];
+          sbtn.classList.toggle('active', sbtn.getAttribute('data-scenario') === state.activeScenario);
+        }
+
+        syncChipsActive();
+      }
+
+      function renderResults() {
+        var p1Total = state.brutAnnuel + state.bonusRsu;
+        var isCouple = state.situation !== 'celibataire';
+        var p2Total = isCouple ? (state.p2BrutAnnuel + state.p2BonusRsu) : 0;
+        var totalFoyer = p1Total + p2Total;
+
+        els.totalFoyerDisplay.textContent = fmtChf(totalFoyer);
+        els.p1SummaryLine.textContent = 'P1 : ' + fmtChf(p1Total);
+        els.p2SummaryLine.textContent = isCouple
+          ? ('P2 : ' + (p2Total > 0 ? fmtChf(p2Total) : '0 CHF (sans revenu)'))
+          : 'Solo (1 partenaire)';
+
+        var comp = computeComparison(state);
+
+        if (els.pilier3aHint) {
+          if (state.pilier3aMode === 0) {
+            els.pilier3aHint.textContent = 'Aucun versement 3a activé (plafond salarié LPP : 7 258 CHF/pers.).';
+          } else if (state.statut !== 'resident') {
+            els.pilier3aHint.textContent = 'Statut frontalier : versement 3a compté en épargne, sans déduction fiscale CH.';
+          } else {
+            els.pilier3aHint.textContent = 'Économie d\'impôt estimée : GE +' + fmtChf(comp.ge.taxSaving3aAnnuel) + '/an · VD +' + fmtChf(comp.vd.taxSaving3aAnnuel) + '/an · ZH +' + fmtChf(comp.zh.taxSaving3aAnnuel) + '/an.';
+          }
+        }
+
+        // Sticky KPI Bar
+        var stickyPills = [comp.ge, comp.vd, comp.zh].map(function (col) {
+          var dotColor = col.canton === 'ge' ? 'var(--ge-accent)' : (col.canton === 'vd' ? 'var(--vd-accent)' : 'var(--zh-accent)');
+          var isW = comp.winner === col.canton;
+          return '<span class="sticky-hub-pill' + (isW ? ' winner' : '') + '">' +
+            '<span class="sticky-hub-dot" style="background:' + dotColor + '"></span>' +
+            '<span>' + col.title + ' : <strong class="num">' + fmtChf(col.resteAVivreChf) + '</strong></span>' +
+            '</span>';
+        }).join('');
+        els.stickyKpiBar.innerHTML =
+          '<div class="sticky-kpi-hubs">' + stickyPills + '</div>' +
+          '<div class="sticky-kpi-actions">' +
+          '  <button type="button" class="btn btn-xs" id="btnStickyScroll">↓ Détails</button>' +
+          '  <button type="button" class="btn btn-xs' + (pinnedSnapshot ? ' btn-primary' : '') + '" id="btnStickyPin">' + (pinnedSnapshot ? 'Réf. A ✓' : '📌 Réf. A') + '</button>' +
+          '</div>';
+        var btnStickyScroll = document.getElementById('btnStickyScroll');
+        if (btnStickyScroll) {
+          btnStickyScroll.addEventListener('click', function () {
+            document.getElementById('resultsAnchor').scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+        var btnStickyPin = document.getElementById('btnStickyPin');
+        if (btnStickyPin) {
+          btnStickyPin.addEventListener('click', togglePinSnapshot);
+        }
+
+        // Pin Reference A Banner
+        if (pinnedSnapshot) {
+          var pinCols = [
+            { key: 'ge', cur: comp.ge, ref: pinnedSnapshot.ge },
+            { key: 'vd', cur: comp.vd, ref: pinnedSnapshot.vd },
+            { key: 'zh', cur: comp.zh, ref: pinnedSnapshot.zh }
+          ];
+          var pinChipsHtml = pinCols.map(function (item) {
+            var dMonth = item.cur.resteAVivreChf - item.ref.resteAVivre;
+            var dSign = dMonth >= 0 ? '+' : '−';
+            var cls = dMonth >= 0 ? 'pos-val' : 'neg-val';
+            return '<div class="pin-delta-chip">' +
+              '<strong>' + item.cur.title + '</strong>' +
+              '<span class="num ' + cls + '" style="font-weight:800;">' + dSign + fmtChf(Math.abs(dMonth)) + '/m <span class="muted-tag">(' + dSign + fmtChf(Math.abs(dMonth * 12)) + '/an)</span></span>' +
+              '</div>';
+          }).join('');
+          els.pinCompareBanner.classList.add('visible');
+          els.pinCompareBanner.innerHTML =
+            '<div class="pin-compare-head">' +
+            '  <div><span class="delta-kicker">Comparateur A vs B</span> · <strong style="font-size:0.88rem;">Écart vs Réf. A (' + pinnedSnapshot.label + ')</strong></div>' +
+            '  <div style="display:flex;gap:6px;"><button type="button" class="btn btn-xs" id="btnPinReplace">Mettre à jour A</button><button type="button" class="btn btn-xs" id="btnPinClear">Effacer A</button></div>' +
+            '</div>' +
+            '<div class="pin-compare-grid">' + pinChipsHtml + '</div>';
+          var btnPinReplace = document.getElementById('btnPinReplace');
+          if (btnPinReplace) {
+            btnPinReplace.addEventListener('click', function () { savePinSnapshot(comp); });
+          }
+          var btnPinClear = document.getElementById('btnPinClear');
+          if (btnPinClear) {
+            btnPinClear.addEventListener('click', clearPinSnapshot);
+          }
+        } else {
+          els.pinCompareBanner.classList.remove('visible');
+          els.pinCompareBanner.innerHTML = '';
+        }
+
+        // Delta banner
+        var bannerClass = 'delta-banner';
+        var deltaTitle = '';
+        var deltaAmountHtml = '';
+        var deltaNote = '';
+
+        if (comp.winner === 'tie') {
+          deltaTitle = 'Équilibre quasi identique entre Genève, Vaud / Nyon et Zurich';
+          deltaAmountHtml = '<span class="delta-amount num">≈ 0 CHF/mois</span>';
+        } else {
+          bannerClass += ' win-' + comp.winner;
+          deltaTitle = 'Avantage ' + comp.ranked[0].title + ' sur le reste à vivre mensuel';
+          deltaAmountHtml = '<span class="delta-amount ' + comp.winner + ' num">+' + fmtChf(comp.diffVsSecondChf) + '/mois</span>' +
+            '<span class="delta-eur num">vs ' + comp.second.title + ' (+' + fmtChf(comp.diffVsLastChf) + ' vs ' + comp.third.title + ')</span>';
+        }
+
+        if (state.statut === 'frontalier') {
+          deltaNote = 'Mode frontalier : source GE vs IR France (accord VD 1983) vs Grenzgänger DE (Zurich).';
+        } else if (state.appliquerDiffCantons) {
+          deltaNote = 'Inclut les différentiels résidentiels réalistes (loyers, LAMal, TPG/ZVV) entre Genève, Nyon et Zurich.';
+        } else {
+          deltaNote = 'Comparaison à charges mensuelles strictement identiques (différentiel fiscal uniquement).';
+        }
+
+        var tipHtml = '';
+        if (isCouple && p2Total > 0) {
+          var targetSit = state.situation === 'marie' ? 'concubinage' : 'marie';
+          var targetLabel = state.situation === 'marie' ? 'Tester Concubinage (2 décl.)' : 'Tester Marié(e) (décl. commune)';
+          tipHtml = '<div class="delta-tip">' +
+            '<span>Astuce Suisse (2 revenus) : comparez l\'imposition commune vs séparée</span>' +
+            '<button type="button" class="btn btn-xs" id="btnQuickToggleSit" data-switch="' + targetSit + '">' + targetLabel + '</button>' +
+            '</div>';
+        }
+
+        els.deltaBanner.className = bannerClass;
+        els.deltaBanner.innerHTML = [
+          '<div class="delta-main">',
+          '  <span class="delta-kicker">Synthèse comparative 3 hubs · ' + householdLabel(state) + ' (estimations indicatives)</span>',
+          '  <span class="delta-title">' + deltaTitle + '</span>',
+          '  <span class="delta-note">' + deltaNote + '</span>',
+          tipHtml,
+          '</div>',
+          '<div class="delta-figures">' + deltaAmountHtml + '</div>'
+        ].join('');
+
+        var quickToggle = document.getElementById('btnQuickToggleSit');
+        if (quickToggle) {
+          quickToggle.addEventListener('click', function () {
+            state.situation = this.getAttribute('data-switch');
+            state.activeScenario = null;
+            updateAll();
+          });
+        }
+
+        els.cardGe.innerHTML = renderCard(comp.ge, comp.winner === 'ge', comp.winner === 'tie', state.nbMois, state);
+        els.cardVd.innerHTML = renderCard(comp.vd, comp.winner === 'vd', comp.winner === 'tie', state.nbMois, state);
+        els.cardZh.innerHTML = renderCard(comp.zh, comp.winner === 'zh', comp.winner === 'tie', state.nbMois, state);
+
+        // Savings & 5-Year Wealth Projection Card
+        var best5Y = [comp.ge, comp.vd, comp.zh].slice().sort(function (a, b) { return b.proj5AnsChf - a.proj5AnsChf; })[0];
+        var wealthColsHtml = [comp.ge, comp.vd, comp.zh].map(function (col) {
+          var isBest = col.canton === best5Y.canton && col.proj5AnsChf > 0;
+          return '<div class="wealth-col' + (isBest ? ' win' : '') + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '  <strong style="font-size:0.9rem;">' + col.title + '</strong>' +
+            (isBest ? '<span class="winner-badge ' + col.canton + '">Top 5 ans</span>' : '') +
+            '</div>' +
+            '<div class="wealth-big num">' + fmtChf(col.proj5AnsChf) + '</div>' +
+            '<div class="wealth-row"><span>Épargne totale (libre + 3a)/an</span><strong class="num">' + fmtChf(col.proj1AnChf) + '</strong></div>' +
+            '<div class="wealth-row"><span>Taux d\'épargne sur net</span><strong class="num">' + fmtPct(col.tauxEpargne) + '</strong></div>' +
+            '<div class="wealth-row"><span>Dont 3e pilier A / an</span><strong class="num">' + fmtChf(col.pilier3aTotal) + '</strong></div>' +
+            '</div>';
+        }).join('');
+        els.wealthCard.innerHTML =
+          '<div class="bench-head" style="margin-bottom:4px;">' +
+          '  <div><h2 style="margin:0;font-size:1rem;">Capacité d\'épargne &amp; Projection patrimoine 5 ans</h2>' +
+          '  <div class="field-hint" style="margin-top:2px;">Cumul mensuel (Reste à vivre positif + 3e pilier A) capitalisé sur 60 mois.</div></div>' +
+          '  <div class="segmented" style="width:auto;min-width:210px;">' +
+          '    <button type="button" class="seg-btn' + (state.projRate === 0 ? ' active' : '') + '" data-proj-rate="0">0 % Cash</button>' +
+          '    <button type="button" class="seg-btn' + (state.projRate === 0.05 ? ' active' : '') + '" data-proj-rate="0.05">5 % / an (ETF)</button>' +
+          '  </div>' +
+          '</div>' +
+          '<div class="wealth-grid">' + wealthColsHtml + '</div>';
+        var projRateBtns = els.wealthCard.querySelectorAll('[data-proj-rate]');
+        for (var pr = 0; pr < projRateBtns.length; pr++) {
+          projRateBtns[pr].addEventListener('click', function () {
+            state.projRate = Number(this.getAttribute('data-proj-rate'));
+            updateAll();
+          });
+        }
+
+        var refCityObj = CITY_EXPENSES[state.baseCity] || CITY_EXPENSES.geneve;
+        var hObj = state.housingPreset ? HOUSING_PRESETS[state.housingPreset] : null;
+        var hPrefix = hObj ? ('<strong>' + hObj.label + '</strong> · ') : '';
+        els.loyerPreview.innerHTML = hPrefix + 'Base ' + refCityObj.name + ' (<strong>' + fmtChf(state.loyer) + '</strong>) → GE <strong>' + fmtChf(comp.ge.charges.loyer) + '</strong> · Nyon <strong>' + fmtChf(comp.vd.charges.loyer) + '</strong> · ZH <strong>' + fmtChf(comp.zh.charges.loyer) + '</strong>';
+
+        // Render major cities visual bars + table
+        var adultsCount = state.situation === 'celibataire' ? 1 : 2;
+        els.cityHouseholdBadge.textContent = adultsCount + (adultsCount > 1 ? ' adultes' : ' adulte') + ', ' + state.enfants + (state.enfants > 1 ? ' enfants' : ' enfant');
+        var cityBudgets = [];
+        var maxCityTotal = 1;
+        for (var cIdx = 0; cIdx < CITY_ORDER.length; cIdx++) {
+          var ck = CITY_ORDER[cIdx];
+          var co = CITY_EXPENSES[ck];
+          var cb = computeCityBudgetForHousehold(co, state);
+          if (cb.totalEssentiel > maxCityTotal) maxCityTotal = cb.totalEssentiel;
+          cityBudgets.push({ key: ck, city: co, b: cb });
+        }
+        var sortedCityBars = cityBudgets.slice().sort(function (a, b) { return a.b.totalEssentiel - b.b.totalEssentiel; });
+        els.cityVisualBars.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">' +
+          '  <strong style="font-size:0.78rem;">Classement coût de la vie mensuel (du moins élevé au plus élevé)</strong>' +
+          '  <div class="stacked-legend" style="margin-top:0;">' +
+          '    <span class="legend-item"><span class="legend-dot seg-housing"></span>Loyer</span>' +
+          '    <span class="legend-item"><span class="legend-dot seg-tax"></span>LAMal+Crèche</span>' +
+          '    <span class="legend-item"><span class="legend-dot seg-living"></span>Transp+Vie</span>' +
+          '  </div>' +
+          '</div>' +
+          sortedCityBars.map(function (it) {
+            var wLoyer = (it.b.loyer / maxCityTotal) * 100;
+            var wSante = ((it.b.lamal + it.b.creche) / maxCityTotal) * 100;
+            var wVie = ((it.b.transport + it.b.vieCourante) / maxCityTotal) * 100;
+            return '<div class="city-bar-row">' +
+              '<span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + it.city.name + '</span>' +
+              '<div class="city-bar-track">' +
+              '  <div class="stacked-seg seg-housing" style="width:' + wLoyer.toFixed(1) + '%"></div>' +
+              '  <div class="stacked-seg seg-tax" style="width:' + wSante.toFixed(1) + '%"></div>' +
+              '  <div class="stacked-seg seg-living" style="width:' + wVie.toFixed(1) + '%"></div>' +
+              '</div>' +
+              '<strong class="num" style="text-align:right;">' + fmtChf(it.b.totalEssentiel) + '</strong>' +
+              '</div>';
+          }).join('');
+
+        var cityRows = [];
+        for (var cRow = 0; cRow < cityBudgets.length; cRow++) {
+          var cKey = cityBudgets[cRow].key;
+          var cityObj = cityBudgets[cRow].city;
+          var b = cityBudgets[cRow].b;
+          var isCityAct = state.baseCity === cKey;
+          cityRows.push(
+            '<tr' + (isCityAct ? ' style="background:var(--blue-bg);"' : '') + '>' +
+            '<td><div class="bench-role">' + cityObj.name + '</div><div class="bench-sub">' + cityObj.sub + '</div></td>' +
+            '<td class="num"><strong>' + fmtChf(b.loyer) + '</strong><div class="bench-sub">' + fmtInt(cityObj.loyerAppt80) + ' / ' + fmtInt(cityObj.loyerMaison100) + '</div></td>' +
+            '<td class="num">' + fmtChf(b.lamal) + '</td>' +
+            '<td class="num">' + fmtChf(b.creche) + '</td>' +
+            '<td class="num">' + fmtChf(b.transport) + '<div class="bench-sub">' + cityObj.transportNote + '</div></td>' +
+            '<td class="num"><strong>' + fmtChf(b.vieCourante) + '</strong><div class="bench-sub">' + fmtInt(b.nourriture) + ' / ' + fmtInt(b.factures) + ' / ' + fmtInt(b.assurances) + '</div></td>' +
+            '<td class="bench-tc num">' + fmtChf(b.totalEssentiel) + '</td>' +
+            '<td class="bench-action-col"><button type="button" class="btn btn-xs city-apply-btn' + (isCityAct ? ' btn-primary' : '') + '" data-city="' + cKey + '">' + (isCityAct ? 'Base active' : 'Appliquer') + '</button></td>' +
+            '</tr>'
+          );
+        }
+        els.cityExpensesBody.innerHTML = cityRows.join('');
+        var cityApplyBtns = els.cityExpensesBody.querySelectorAll('.city-apply-btn');
+        for (var cbIdx = 0; cbIdx < cityApplyBtns.length; cbIdx++) {
+          cityApplyBtns[cbIdx].addEventListener('click', function () {
+            applyCityExpenses(this.getAttribute('data-city'));
+          });
+        }
+
+        var statLabel = state.statut === 'resident' ? 'Résident (Suisse)' : 'Frontalier';
+        var housingPrint = hObj ? (' (' + hObj.label + ')') : '';
+        els.printSummary.innerHTML = [
+          '<h2>Paramètres de simulation — Cap Romand &amp; Zurich (estimations indicatives)</h2>',
+          '<div class="print-params-grid">',
+          '  <div><strong>Total Foyer :</strong> ' + fmtChf(totalFoyer) + ' (' + state.nbMois + ' mois · LPP ' + state.ageBracket + ')</div>',
+          '  <div><strong>P1 / P2 :</strong> ' + fmtChf(p1Total) + ' / ' + fmtChf(p2Total) + '</div>',
+          '  <div><strong>Foyer :</strong> ' + householdLabel(state) + ', ' + state.enfants + ' enf. · ' + statLabel + '</div>',
+          '  <div><strong>3e pilier A / Alloc. :</strong> ' + fmtChf(comp.ge.pilier3aTotal) + '/an · ' + (state.inclureAllocFam ? 'Alloc. incluses' : 'Hors alloc.') + '</div>',
+          '  <div><strong>Loyer base ' + refCityObj.name + ' :</strong> ' + fmtChf(state.loyer) + housingPrint + '</div>',
+          '  <div><strong>LAMal base ' + refCityObj.name + ' :</strong> ' + fmtChf(state.lamal) + '</div>',
+          '  <div><strong>Crèche / Transport :</strong> ' + fmtChf(state.creche) + ' / ' + fmtChf(state.transport) + '</div>',
+          '  <div><strong>Nourriture / Factures / Assurances :</strong> ' + fmtChf(state.nourriture) + ' / ' + fmtChf(state.factures) + ' / ' + fmtChf(state.assurances) + '</div>',
+          '</div>'
+        ].join('');
+      }
+
+      function updateAll() {
+        syncInputsFromState();
+        renderResults();
+        saveState();
+      }
+
+      function applyCityExpenses(cityKey) {
+        var city = CITY_EXPENSES[cityKey];
+        if (!city) return;
+        var b = computeCityBudgetForHousehold(city, state);
+        state.baseCity = cityKey;
+        state.activeCityPreset = cityKey;
+        state.loyer = state.housingPreset ? getHousingRentForCity(state.housingPreset, cityKey) : b.loyer;
+        state.lamal = b.lamal;
+        state.creche = b.creche;
+        state.transport = b.transport;
+        state.nourriture = b.nourriture;
+        state.factures = b.factures;
+        state.assurances = b.assurances;
+        state.activeScenario = null;
+        updateAll();
+        showToast('Base ' + city.name + ' appliquée : coût de la vie ' + fmtChf(state.loyer + b.lamal + b.creche + b.transport + b.vieCourante));
+      }
+
+      function bindNumericPair(inputEl, rangeEl, field, min, max) {
+        inputEl.addEventListener('input', function () {
+          var v = parseFloat(inputEl.value);
+          if (!Number.isFinite(v)) return;
+          state[field] = clamp(v, min, max);
+          state.activeScenario = null;
+          if (field === 'loyer' || field === 'lamal' || field === 'creche' || field === 'transport' || field === 'nourriture' || field === 'factures' || field === 'assurances') {
+            state.activeCityPreset = null;
+          }
+          if (field === 'loyer') {
+            state.housingPreset = null;
+            var hChips = document.querySelectorAll('.housing-chip');
+            for (var hc = 0; hc < hChips.length; hc++) {
+              hChips[hc].classList.remove('active');
+            }
+          }
+          if (rangeEl) {
+            rangeEl.value = clamp(state[field], parseFloat(rangeEl.min), parseFloat(rangeEl.max));
+          }
+          var scenButtons = document.querySelectorAll('.scenario-btn');
+          for (var j = 0; j < scenButtons.length; j++) {
+            scenButtons[j].classList.remove('active');
+          }
+          syncChipsActive();
+          renderResults();
+          saveState();
+        });
+        inputEl.addEventListener('change', function () {
+          var v = parseFloat(inputEl.value);
+          state[field] = clamp(Number.isFinite(v) ? v : DEFAULT_STATE[field], min, max);
+          state.activeScenario = null;
+          if (field === 'loyer' || field === 'lamal' || field === 'creche' || field === 'transport' || field === 'nourriture' || field === 'factures' || field === 'assurances') state.activeCityPreset = null;
+          if (field === 'loyer') state.housingPreset = null;
+          updateAll();
+        });
+        if (rangeEl) {
+          rangeEl.addEventListener('input', function () {
+            state[field] = parseFloat(rangeEl.value);
+            state.activeScenario = null;
+            if (field === 'loyer' || field === 'lamal' || field === 'creche' || field === 'transport' || field === 'nourriture' || field === 'factures' || field === 'assurances') state.activeCityPreset = null;
+            if (field === 'loyer') state.housingPreset = null;
+            updateAll();
+          });
+        }
+      }
+
+      bindNumericPair(els.brutInput, els.brutRange, 'brutAnnuel', 40000, 600000);
+      bindNumericPair(els.rsuInput, els.rsuRange, 'bonusRsu', 0, 500000);
+      bindNumericPair(els.p2BrutInput, els.p2BrutRange, 'p2BrutAnnuel', 0, 500000);
+      bindNumericPair(els.p2RsuInput, null, 'p2BonusRsu', 0, 300000);
+      bindNumericPair(els.loyerInput, els.loyerRange, 'loyer', 0, 15000);
+      bindNumericPair(els.lamalInput, els.lamalRange, 'lamal', 0, 5000);
+      bindNumericPair(els.crecheInput, els.crecheRange, 'creche', 0, 6000);
+      bindNumericPair(els.transportInput, els.transportRange, 'transport', 0, 1500);
+      bindNumericPair(els.nourritureInput, els.nourritureRange, 'nourriture', 0, 6000);
+      bindNumericPair(els.facturesInput, els.facturesRange, 'factures', 0, 2000);
+      bindNumericPair(els.assurancesInput, els.assurancesRange, 'assurances', 0, 3000);
+      bindNumericPair(els.tauxInput, els.tauxRange, 'tauxChange', 0.5, 2.0);
+
+      // City expense preset chips
+      var cityChips = document.querySelectorAll('.city-chip');
+      for (var ci = 0; ci < cityChips.length; ci++) {
+        cityChips[ci].addEventListener('click', function () {
+          applyCityExpenses(this.getAttribute('data-city'));
+        });
+      }
+
+      // Housing example chips
+      var housingChips = document.querySelectorAll('.housing-chip');
+      for (var h = 0; h < housingChips.length; h++) {
+        housingChips[h].addEventListener('click', function () {
+          var key = this.getAttribute('data-housing');
+          var preset = HOUSING_PRESETS[key];
+          if (!preset) return;
+          var rent = getHousingRentForCity(key, state.baseCity);
+          var cityName = (CITY_EXPENSES[state.baseCity] || CITY_EXPENSES.geneve).name;
+          state.loyer = rent;
+          state.housingPreset = key;
+          state.activeScenario = null;
+          updateAll();
+          showToast(preset.shortLabel + ' (' + cityName + ') · ' + fmtChf(rent));
+        });
+      }
+
+      // Quick-click chip buttons
+      var chipButtons = document.querySelectorAll('.chip-btn');
+      for (var c = 0; c < chipButtons.length; c++) {
+        chipButtons[c].addEventListener('click', function () {
+          var target = this.getAttribute('data-target');
+          var val = parseFloat(this.getAttribute('data-val'));
+          state[target] = val;
+          if (target === 'loyer' || target === 'lamal' || target === 'creche' || target === 'transport' || target === 'nourriture' || target === 'factures' || target === 'assurances') {
+            state.activeCityPreset = null;
+          }
+          state.activeScenario = null;
+          updateAll();
+        });
+      }
+
+      // Segmented controls
+      var segButtons = document.querySelectorAll('.seg-btn');
+      for (var i = 0; i < segButtons.length; i++) {
+        segButtons[i].addEventListener('click', function () {
+          var field = this.getAttribute('data-field');
+          var val = this.getAttribute('data-value');
+          state[field] = (field === 'nbMois' || field === 'pilier3aMode') ? Number(val) : val;
+          state.activeScenario = null;
+          updateAll();
+        });
+      }
+
+      // Add partner quick buttons from Solo mode
+      els.btnAddPartnerClassic.addEventListener('click', function () {
+        state.situation = 'marie';
+        state.p2BrutAnnuel = 85000;
+        state.p2BonusRsu = 0;
+        state.activeScenario = null;
+        updateAll();
+        showToast('Partenaire 2 ajouté : 85 000 CHF');
+      });
+      els.btnAddPartnerZero.addEventListener('click', function () {
+        state.situation = 'marie';
+        state.p2BrutAnnuel = 0;
+        state.p2BonusRsu = 0;
+        state.activeScenario = null;
+        updateAll();
+        showToast('Foyer couple 1 revenu activé');
+      });
+
+      // 1-click children pills
+      var childBtns = document.querySelectorAll('.child-pill-btn');
+      for (var k = 0; k < childBtns.length; k++) {
+        childBtns[k].addEventListener('click', function () {
+          state.enfants = Number(this.getAttribute('data-enfants'));
+          state.activeScenario = null;
+          updateAll();
+        });
+      }
+
+      els.allocFamCheck.addEventListener('change', function () {
+        state.inclureAllocFam = els.allocFamCheck.checked;
+        state.activeScenario = null;
+        updateAll();
+      });
+
+      els.diffCantonsCheck.addEventListener('change', function () {
+        state.appliquerDiffCantons = els.diffCantonsCheck.checked;
+        state.activeScenario = null;
+        updateAll();
+      });
+
+      function copyTextToClipboard(text, successMsg) {
+        function fallbackCopy(t) {
+          var ta = document.createElement('textarea');
+          ta.value = t;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(successMsg);
+          } catch (err) {
+            showToast('Impossible de copier automatiquement');
+          }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }, function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function savePinSnapshot(comp) {
+        var c = comp || computeComparison(state);
+        var p1T = state.brutAnnuel + state.bonusRsu;
+        var p2T = state.situation !== 'celibataire' ? (state.p2BrutAnnuel + state.p2BonusRsu) : 0;
+        var label = (state.activeScenario && SCENARIOS[state.activeScenario])
+          ? SCENARIOS[state.activeScenario].label
+          : (fmtChf(p1T + p2T) + ' · ' + householdLabel(state));
+        pinnedSnapshot = {
+          label: label,
+          ge: { resteAVivre: c.ge.resteAVivreChf },
+          vd: { resteAVivre: c.vd.resteAVivreChf },
+          zh: { resteAVivre: c.zh.resteAVivreChf }
+        };
+        try { localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(pinnedSnapshot)); } catch (e) {}
+        updateAll();
+        showToast('Référence A épinglée : ' + label);
+      }
+
+      function clearPinSnapshot() {
+        pinnedSnapshot = null;
+        try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) {}
+        updateAll();
+        showToast('Référence A effacée');
+      }
+
+      function togglePinSnapshot() {
+        if (pinnedSnapshot) {
+          clearPinSnapshot();
+        } else {
+          savePinSnapshot();
+        }
+      }
+
+      function copyShareUrl() {
+        var base = window.location.href.split('#')[0].split('?')[0];
+        var shareUrl = base + '?s=' + encodeURIComponent(JSON.stringify(state));
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', shareUrl);
+          }
+        } catch (e) {}
+        copyTextToClipboard(shareUrl, 'Lien de simulation copié !');
+      }
+
+      els.btnThemeToggle.addEventListener('click', function () {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (e) {}
+        syncInputsFromState();
+      });
+
+      els.btnPinSnapshot.addEventListener('click', togglePinSnapshot);
+      els.btnShareUrl.addEventListener('click', copyShareUrl);
+      els.btnShareUrlExport.addEventListener('click', copyShareUrl);
+
+      function applyScenarioByKey(key) {
+        var preset = SCENARIOS[key];
+        if (!preset) return;
+        state = sanitizeState(Object.assign({}, preset, {
+          activeScenario: key,
+          baseCity: 'geneve',
+          housingPreset: null,
+          activeCityPreset: null,
+          ageBracket: state.ageBracket,
+          pilier3aMode: state.pilier3aMode,
+          inclureAllocFam: state.inclureAllocFam,
+          projRate: state.projRate
+        }));
+        updateAll();
+        showToast('Profil appliqué : ' + preset.label);
+      }
+
+      var scenButtons = document.querySelectorAll('.scenario-btn, .bench-apply');
+      for (var j = 0; j < scenButtons.length; j++) {
+        scenButtons[j].addEventListener('click', function () {
+          applyScenarioByKey(this.getAttribute('data-scenario'));
+        });
+      }
+
+      els.btnReset.addEventListener('click', function () {
+        state = Object.assign({}, DEFAULT_STATE);
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.href.split('#')[0].split('?')[0]);
+          }
+        } catch (e) {}
+        updateAll();
+        showToast('Paramètres réinitialisés');
+      });
+
+      els.btnCopyMd.addEventListener('click', function () {
+        var comp = computeComparison(state);
+        copyTextToClipboard(buildMarkdownSummary(state, comp), 'Résumé Markdown copié !');
+      });
+
+      els.btnPrintPdf.addEventListener('click', function () {
+        window.print();
+      });
+
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
